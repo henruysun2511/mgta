@@ -1,7 +1,7 @@
 import { io } from "socket.io-client";
 
 
-const socket = io("http://localhost:4000", {
+const socket = io("https://mgta.vn", {
   auth: { token: localStorage.getItem("accessToken") },
   transports: ["websocket"],
   autoConnect: false, 
