@@ -1,0 +1,1422 @@
+[
+  {
+    "module": "account",
+    "operation": "getAccounts",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/account/accounts",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "account",
+    "operation": "getDeletedAccounts",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/account/accounts-deleted",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "account",
+    "operation": "getAccountDetail",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": ["admin/account/account-detail/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "account",
+    "operation": "createAccount",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "admin/account",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "account",
+    "operation": "updateAccount",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/account/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "account",
+    "operation": "updateAccountStatus",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/account/change-status/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "account",
+    "operation": "changeAccountPassword",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/account/change-password/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "account",
+    "operation": "restoreAccount",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/account/restore",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "account",
+    "operation": "deleteAccount",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/account/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "account",
+    "operation": "permanentDeleteAccount",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/account/delete/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "auth",
+    "operation": "getMe",
+    "parameters": [],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": ["auth/me"]
+    }
+  },
+  {
+    "module": "auth",
+    "operation": "login",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "auth/login",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "auth",
+    "operation": "register",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "auth/register",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "auth",
+    "operation": "logout",
+    "parameters": [],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": ["auth/logout", {}]
+    }
+  },
+  {
+    "module": "auth",
+    "operation": "forgotPassword",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "auth/forgot-password",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "auth",
+    "operation": "confirmPassword",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "auth/confirm-password",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "auth",
+    "operation": "resetPassword",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "auth/reset-password",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "auth",
+    "operation": "changePassword",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "auth/change-password",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "auth",
+    "operation": "refreshToken",
+    "parameters": [],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": ["auth/refresh-token"]
+    }
+  },
+  {
+    "module": "blog",
+    "operation": "getBlogsAdmin",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/blog/blogs",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "blog",
+    "operation": "getDeletedBlogs",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/blog/deletedBlogs",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "blog",
+    "operation": "getBlogDetailAdmin",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": ["admin/blog/blog-detail/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "blog",
+    "operation": "createBlog",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "admin/blog",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "blog",
+    "operation": "updateBlog",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/blog/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "blog",
+    "operation": "restoreBlog",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/blog/restore",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "blog",
+    "operation": "deleteBlog",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/blog/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "blog",
+    "operation": "permanentDeleteBlog",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/blog/delete/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "blog",
+    "operation": "getBlogsClient",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "blog/blogs",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "blog",
+    "operation": "getBlogDetailClient",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": ["blog/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "class",
+    "operation": "getClasses",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/class/classes",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "class",
+    "operation": "createClass",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "admin/class",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "class",
+    "operation": "updateClass",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/class/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "class",
+    "operation": "deleteClass",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/class/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "class",
+    "operation": "getPublicClasses",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "class/classes",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "classSchedule",
+    "operation": "getSchedules",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/class-schedule/class-schedules",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "classSchedule",
+    "operation": "createSchedule",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "admin/class-schedule",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "classSchedule",
+    "operation": "updateSchedule",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/class-schedule/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "classSchedule",
+    "operation": "deleteSchedule",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/class-schedule/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "classSchedule",
+    "operation": "getClassSchedulesByClassId",
+    "parameters": ["classId", "params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "class-schedule/class-schedules/507f1f77bcf86cd799439011",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "classSession",
+    "operation": "getSessions",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/class-session/class-sessions",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "classSession",
+    "operation": "createSession",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "admin/class-session",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "classSession",
+    "operation": "updateSession",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/class-session/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "classSession",
+    "operation": "deleteSession",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/class-session/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "comment",
+    "operation": "getComments",
+    "parameters": ["exerciseId"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": ["comment/comments/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "comment",
+    "operation": "getReplyComments",
+    "parameters": ["exerciseId"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": ["comment/reply-comment/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "comment",
+    "operation": "createComment",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "comment",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "comment",
+    "operation": "updateComment",
+    "parameters": ["id", "data", "isAdmin"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "comment/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "comment",
+    "operation": "updateComment",
+    "parameters": ["id", "data", "isAdmin"],
+    "admin": true,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/comment/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "comment",
+    "operation": "deleteComment",
+    "parameters": ["id", "isAdmin"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["comment/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "comment",
+    "operation": "deleteComment",
+    "parameters": ["id", "isAdmin"],
+    "admin": true,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/comment/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "comment",
+    "operation": "createReplyComment",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "admin/reply-comment",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "exercise",
+    "operation": "getExercises",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/exercise/exercises",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "exercise",
+    "operation": "getExerciseDetailAdmin",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": ["admin/exercise/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "exercise",
+    "operation": "getResultsAdmin",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/exercise/results",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "exercise",
+    "operation": "createExercise",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "admin/exercise",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "exercise",
+    "operation": "updateExercise",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/exercise/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "exercise",
+    "operation": "deleteExercise",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/exercise/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "exercise",
+    "operation": "deleteResultAdmin",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/exercise/result/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "exercise",
+    "operation": "getExerciseDetailClient",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": ["exercise/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "exercise",
+    "operation": "getResultsClient",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "exercise/results",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "exercise",
+    "operation": "getResultDetailClient",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": ["exercise/result/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "exercise",
+    "operation": "getRanking",
+    "parameters": ["exerciseId", "params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "exercise/ranking/507f1f77bcf86cd799439011",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "exercise",
+    "operation": "startExercise",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": ["exercise/start/507f1f77bcf86cd799439011", {}]
+    }
+  },
+  {
+    "module": "exercise",
+    "operation": "submitExercise",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "exercise/submit/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "exerciseClass",
+    "operation": "getByClassIdAdmin",
+    "parameters": ["classId", "params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/exercise-class/507f1f77bcf86cd799439011",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "exerciseClass",
+    "operation": "assignToClass",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "admin/exercise-class",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "exerciseClass",
+    "operation": "updateAssignment",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/exercise-class/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "exerciseClass",
+    "operation": "deleteAssignment",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/exercise-class/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "exerciseClass",
+    "operation": "getByClassIdClient",
+    "parameters": ["classId", "params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "exercise-class/exercises/507f1f77bcf86cd799439011",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "notification",
+    "operation": "getNotifications",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "notification/notifications",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "permission",
+    "operation": "getPermissions",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/permission/permissions",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "permission",
+    "operation": "createPermission",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "admin/permission",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "permission",
+    "operation": "updatePermission",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/permission/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "permission",
+    "operation": "deletePermission",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/permission/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "role",
+    "operation": "getRoles",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/role/roles",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "role",
+    "operation": "createRole",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "admin/role",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "role",
+    "operation": "updateRole",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/role/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "role",
+    "operation": "deleteRole",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/role/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "setting",
+    "operation": "getSetting",
+    "parameters": [],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": ["admin/setting"]
+    }
+  },
+  {
+    "module": "setting",
+    "operation": "updateSetting",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/setting",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "skill",
+    "operation": "getSkillsAdmin",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/skill/skills",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "skill",
+    "operation": "getSkillsClient",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "skill/skills",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "skill",
+    "operation": "createSkill",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "admin/skill",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "skill",
+    "operation": "updateSkill",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/skill/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "skill",
+    "operation": "deleteSkill",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "delete",
+      "args": ["admin/skill/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "student",
+    "operation": "getStudents",
+    "parameters": ["params"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": [
+        "admin/student/students",
+        {
+          "params": {
+            "page": 2,
+            "limit": 20,
+            "skills": ["one", "two"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "student",
+    "operation": "getStudentDetail",
+    "parameters": ["id"],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": ["admin/student/student-detail/507f1f77bcf86cd799439011"]
+    }
+  },
+  {
+    "module": "student",
+    "operation": "addStudentToClass",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/student/add-class/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "student",
+    "operation": "changeStudentClass",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/student/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "student",
+    "operation": "updateStudentBase",
+    "parameters": ["id", "data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "admin/student/profile/507f1f77bcf86cd799439011",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "student",
+    "operation": "getProfile",
+    "parameters": [],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": ["student/profile"]
+    }
+  },
+  {
+    "module": "student",
+    "operation": "getClassInfo",
+    "parameters": [],
+    "admin": false,
+    "expected": {
+      "method": "get",
+      "args": ["student/class"]
+    }
+  },
+  {
+    "module": "student",
+    "operation": "updateProfile",
+    "parameters": ["data"],
+    "admin": false,
+    "expected": {
+      "method": "patch",
+      "args": [
+        "student",
+        {
+          "name": "contract",
+          "ids": ["a1"]
+        }
+      ]
+    }
+  },
+  {
+    "module": "upload",
+    "operation": "uploadSingle",
+    "parameters": ["file"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "upload",
+        {
+          "multipart": [
+            {
+              "key": "image",
+              "name": "image.png",
+              "type": "image/png"
+            }
+          ]
+        },
+        {
+          "headers": {
+            "Content-Type": "multipart/form-data"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "module": "upload",
+    "operation": "uploadMultiple",
+    "parameters": ["files"],
+    "admin": false,
+    "expected": {
+      "method": "post",
+      "args": [
+        "upload/uploads",
+        {
+          "multipart": [
+            {
+              "key": "images",
+              "name": "image.png",
+              "type": "image/png"
+            }
+          ]
+        },
+        {
+          "headers": {
+            "Content-Type": "multipart/form-data"
+          }
+        }
+      ]
+    }
+  }
+]

@@ -1,6 +1,10 @@
 # Kế hoạch tái cấu trúc MGTA frontend
 
-Ngày lập: 16/12/2026. Trạng thái: kế hoạch và kiểm kê tĩnh; chưa triển khai migration, chưa kiểm thử runtime, chưa thay cấu hình Vercel.
+Ngày lập: 16/12/2026. Trạng thái hiện tại: đã chuyển mã sang Next.js, TypeScript strict và shadcn/ui; đã kiểm thử local. Nghiệm thu với backend thật và cấu hình Vercel còn cần kiểm tra.
+
+Cập nhật sau kiểm kê: đã sửa các điểm chuẩn bị R01–R12. Xem [kết luận và giới hạn kiểm chứng](./R01-R12-RESOLUTION.md). Các tệp inventory và hash ban đầu được giữ làm baseline lịch sử.
+
+Xem [báo cáo chuyển đổi](./MIGRATION-REPORT.md) để biết kết quả kiểm chứng và các bước staging còn lại.
 
 ## 1. Mục tiêu và giới hạn
 

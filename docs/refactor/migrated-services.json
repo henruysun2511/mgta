@@ -1,0 +1,467 @@
+[
+  {
+    "module": "accounts",
+    "operation": "permanentDeleteAccount",
+    "service": "src/features/accounts/services/account.service.ts"
+  },
+  {
+    "module": "accounts",
+    "operation": "deleteAccount",
+    "service": "src/features/accounts/services/account.service.ts"
+  },
+  {
+    "module": "accounts",
+    "operation": "restoreAccount",
+    "service": "src/features/accounts/services/account.service.ts"
+  },
+  {
+    "module": "accounts",
+    "operation": "changeAccountPassword",
+    "service": "src/features/accounts/services/account.service.ts"
+  },
+  {
+    "module": "accounts",
+    "operation": "updateAccountStatus",
+    "service": "src/features/accounts/services/account.service.ts"
+  },
+  {
+    "module": "accounts",
+    "operation": "updateAccount",
+    "service": "src/features/accounts/services/account.service.ts"
+  },
+  {
+    "module": "accounts",
+    "operation": "createAccount",
+    "service": "src/features/accounts/services/account.service.ts"
+  },
+  {
+    "module": "accounts",
+    "operation": "getAccountDetail",
+    "service": "src/features/accounts/services/account.service.ts"
+  },
+  {
+    "module": "accounts",
+    "operation": "getDeletedAccounts",
+    "service": "src/features/accounts/services/account.service.ts"
+  },
+  {
+    "module": "accounts",
+    "operation": "getAccounts",
+    "service": "src/features/accounts/services/account.service.ts"
+  },
+  {
+    "module": "auth",
+    "operation": "refreshToken",
+    "service": "src/features/auth/services/auth.service.ts"
+  },
+  {
+    "module": "auth",
+    "operation": "changePassword",
+    "service": "src/features/auth/services/auth.service.ts"
+  },
+  {
+    "module": "auth",
+    "operation": "resetPassword",
+    "service": "src/features/auth/services/auth.service.ts"
+  },
+  {
+    "module": "auth",
+    "operation": "confirmPassword",
+    "service": "src/features/auth/services/auth.service.ts"
+  },
+  {
+    "module": "auth",
+    "operation": "forgotPassword",
+    "service": "src/features/auth/services/auth.service.ts"
+  },
+  {
+    "module": "auth",
+    "operation": "logout",
+    "service": "src/features/auth/services/auth.service.ts"
+  },
+  {
+    "module": "auth",
+    "operation": "register",
+    "service": "src/features/auth/services/auth.service.ts"
+  },
+  {
+    "module": "auth",
+    "operation": "login",
+    "service": "src/features/auth/services/auth.service.ts"
+  },
+  {
+    "module": "auth",
+    "operation": "getMe",
+    "service": "src/features/auth/services/auth.service.ts"
+  },
+  {
+    "module": "blogs",
+    "operation": "getBlogDetailClient",
+    "service": "src/features/blogs/services/blog.service.ts"
+  },
+  {
+    "module": "blogs",
+    "operation": "getBlogsClient",
+    "service": "src/features/blogs/services/blog.service.ts"
+  },
+  {
+    "module": "blogs",
+    "operation": "permanentDeleteBlog",
+    "service": "src/features/blogs/services/blog.service.ts"
+  },
+  {
+    "module": "blogs",
+    "operation": "deleteBlog",
+    "service": "src/features/blogs/services/blog.service.ts"
+  },
+  {
+    "module": "blogs",
+    "operation": "restoreBlog",
+    "service": "src/features/blogs/services/blog.service.ts"
+  },
+  {
+    "module": "blogs",
+    "operation": "updateBlog",
+    "service": "src/features/blogs/services/blog.service.ts"
+  },
+  {
+    "module": "blogs",
+    "operation": "createBlog",
+    "service": "src/features/blogs/services/blog.service.ts"
+  },
+  {
+    "module": "blogs",
+    "operation": "getBlogDetailAdmin",
+    "service": "src/features/blogs/services/blog.service.ts"
+  },
+  {
+    "module": "blogs",
+    "operation": "getDeletedBlogs",
+    "service": "src/features/blogs/services/blog.service.ts"
+  },
+  {
+    "module": "blogs",
+    "operation": "getBlogsAdmin",
+    "service": "src/features/blogs/services/blog.service.ts"
+  },
+  {
+    "module": "classes",
+    "operation": "getPublicClasses",
+    "service": "src/features/classes/services/class.service.ts"
+  },
+  {
+    "module": "classes",
+    "operation": "deleteClass",
+    "service": "src/features/classes/services/class.service.ts"
+  },
+  {
+    "module": "classes",
+    "operation": "updateClass",
+    "service": "src/features/classes/services/class.service.ts"
+  },
+  {
+    "module": "classes",
+    "operation": "createClass",
+    "service": "src/features/classes/services/class.service.ts"
+  },
+  {
+    "module": "classes",
+    "operation": "getClasses",
+    "service": "src/features/classes/services/class.service.ts"
+  },
+  {
+    "module": "class-schedules",
+    "operation": "getClassSchedulesByClassId",
+    "service": "src/features/class-schedules/services/classSchedule.service.ts"
+  },
+  {
+    "module": "class-schedules",
+    "operation": "deleteSchedule",
+    "service": "src/features/class-schedules/services/classSchedule.service.ts"
+  },
+  {
+    "module": "class-schedules",
+    "operation": "updateSchedule",
+    "service": "src/features/class-schedules/services/classSchedule.service.ts"
+  },
+  {
+    "module": "class-schedules",
+    "operation": "createSchedule",
+    "service": "src/features/class-schedules/services/classSchedule.service.ts"
+  },
+  {
+    "module": "class-schedules",
+    "operation": "getSchedules",
+    "service": "src/features/class-schedules/services/classSchedule.service.ts"
+  },
+  {
+    "module": "class-sessions",
+    "operation": "deleteSession",
+    "service": "src/features/class-sessions/services/classSession.service.ts"
+  },
+  {
+    "module": "class-sessions",
+    "operation": "updateSession",
+    "service": "src/features/class-sessions/services/classSession.service.ts"
+  },
+  {
+    "module": "class-sessions",
+    "operation": "createSession",
+    "service": "src/features/class-sessions/services/classSession.service.ts"
+  },
+  {
+    "module": "class-sessions",
+    "operation": "getSessions",
+    "service": "src/features/class-sessions/services/classSession.service.ts"
+  },
+  {
+    "module": "comments",
+    "operation": "createReplyComment",
+    "service": "src/features/comments/services/comment.service.ts"
+  },
+  {
+    "module": "comments",
+    "operation": "deleteComment",
+    "service": "src/features/comments/services/comment.service.ts"
+  },
+  {
+    "module": "comments",
+    "operation": "updateComment",
+    "service": "src/features/comments/services/comment.service.ts"
+  },
+  {
+    "module": "comments",
+    "operation": "createComment",
+    "service": "src/features/comments/services/comment.service.ts"
+  },
+  {
+    "module": "comments",
+    "operation": "getReplyComments",
+    "service": "src/features/comments/services/comment.service.ts"
+  },
+  {
+    "module": "comments",
+    "operation": "getComments",
+    "service": "src/features/comments/services/comment.service.ts"
+  },
+  {
+    "module": "exercises",
+    "operation": "submitExercise",
+    "service": "src/features/exercises/services/exercise.service.ts"
+  },
+  {
+    "module": "exercises",
+    "operation": "startExercise",
+    "service": "src/features/exercises/services/exercise.service.ts"
+  },
+  {
+    "module": "exercises",
+    "operation": "getRanking",
+    "service": "src/features/exercises/services/exercise.service.ts"
+  },
+  {
+    "module": "exercises",
+    "operation": "getResultDetailClient",
+    "service": "src/features/exercises/services/exercise.service.ts"
+  },
+  {
+    "module": "exercises",
+    "operation": "getResultsClient",
+    "service": "src/features/exercises/services/exercise.service.ts"
+  },
+  {
+    "module": "exercises",
+    "operation": "getExerciseDetailClient",
+    "service": "src/features/exercises/services/exercise.service.ts"
+  },
+  {
+    "module": "exercises",
+    "operation": "deleteResultAdmin",
+    "service": "src/features/exercises/services/exercise.service.ts"
+  },
+  {
+    "module": "exercises",
+    "operation": "deleteExercise",
+    "service": "src/features/exercises/services/exercise.service.ts"
+  },
+  {
+    "module": "exercises",
+    "operation": "updateExercise",
+    "service": "src/features/exercises/services/exercise.service.ts"
+  },
+  {
+    "module": "exercises",
+    "operation": "createExercise",
+    "service": "src/features/exercises/services/exercise.service.ts"
+  },
+  {
+    "module": "exercises",
+    "operation": "getResultsAdmin",
+    "service": "src/features/exercises/services/exercise.service.ts"
+  },
+  {
+    "module": "exercises",
+    "operation": "getExerciseDetailAdmin",
+    "service": "src/features/exercises/services/exercise.service.ts"
+  },
+  {
+    "module": "exercises",
+    "operation": "getExercises",
+    "service": "src/features/exercises/services/exercise.service.ts"
+  },
+  {
+    "module": "exercise-assignments",
+    "operation": "getByClassIdClient",
+    "service": "src/features/exercise-assignments/services/exerciseClass.service.ts"
+  },
+  {
+    "module": "exercise-assignments",
+    "operation": "deleteAssignment",
+    "service": "src/features/exercise-assignments/services/exerciseClass.service.ts"
+  },
+  {
+    "module": "exercise-assignments",
+    "operation": "updateAssignment",
+    "service": "src/features/exercise-assignments/services/exerciseClass.service.ts"
+  },
+  {
+    "module": "exercise-assignments",
+    "operation": "assignToClass",
+    "service": "src/features/exercise-assignments/services/exerciseClass.service.ts"
+  },
+  {
+    "module": "exercise-assignments",
+    "operation": "getByClassIdAdmin",
+    "service": "src/features/exercise-assignments/services/exerciseClass.service.ts"
+  },
+  {
+    "module": "notifications",
+    "operation": "getNotifications",
+    "service": "src/features/notifications/services/notification.service.ts"
+  },
+  {
+    "module": "permissions",
+    "operation": "deletePermission",
+    "service": "src/features/permissions/services/permission.service.ts"
+  },
+  {
+    "module": "permissions",
+    "operation": "updatePermission",
+    "service": "src/features/permissions/services/permission.service.ts"
+  },
+  {
+    "module": "permissions",
+    "operation": "createPermission",
+    "service": "src/features/permissions/services/permission.service.ts"
+  },
+  {
+    "module": "permissions",
+    "operation": "getPermissions",
+    "service": "src/features/permissions/services/permission.service.ts"
+  },
+  {
+    "module": "roles",
+    "operation": "deleteRole",
+    "service": "src/features/roles/services/role.service.ts"
+  },
+  {
+    "module": "roles",
+    "operation": "updateRole",
+    "service": "src/features/roles/services/role.service.ts"
+  },
+  {
+    "module": "roles",
+    "operation": "createRole",
+    "service": "src/features/roles/services/role.service.ts"
+  },
+  {
+    "module": "roles",
+    "operation": "getRoles",
+    "service": "src/features/roles/services/role.service.ts"
+  },
+  {
+    "module": "settings",
+    "operation": "updateSetting",
+    "service": "src/features/settings/services/setting.service.ts"
+  },
+  {
+    "module": "settings",
+    "operation": "getSetting",
+    "service": "src/features/settings/services/setting.service.ts"
+  },
+  {
+    "module": "skills",
+    "operation": "deleteSkill",
+    "service": "src/features/skills/services/skill.service.ts"
+  },
+  {
+    "module": "skills",
+    "operation": "updateSkill",
+    "service": "src/features/skills/services/skill.service.ts"
+  },
+  {
+    "module": "skills",
+    "operation": "createSkill",
+    "service": "src/features/skills/services/skill.service.ts"
+  },
+  {
+    "module": "skills",
+    "operation": "getSkillsClient",
+    "service": "src/features/skills/services/skill.service.ts"
+  },
+  {
+    "module": "skills",
+    "operation": "getSkillsAdmin",
+    "service": "src/features/skills/services/skill.service.ts"
+  },
+  {
+    "module": "students",
+    "operation": "updateProfile",
+    "service": "src/features/students/services/student.service.ts"
+  },
+  {
+    "module": "students",
+    "operation": "getClassInfo",
+    "service": "src/features/students/services/student.service.ts"
+  },
+  {
+    "module": "students",
+    "operation": "getProfile",
+    "service": "src/features/students/services/student.service.ts"
+  },
+  {
+    "module": "students",
+    "operation": "updateStudentBase",
+    "service": "src/features/students/services/student.service.ts"
+  },
+  {
+    "module": "students",
+    "operation": "changeStudentClass",
+    "service": "src/features/students/services/student.service.ts"
+  },
+  {
+    "module": "students",
+    "operation": "addStudentToClass",
+    "service": "src/features/students/services/student.service.ts"
+  },
+  {
+    "module": "students",
+    "operation": "getStudentDetail",
+    "service": "src/features/students/services/student.service.ts"
+  },
+  {
+    "module": "students",
+    "operation": "getStudents",
+    "service": "src/features/students/services/student.service.ts"
+  },
+  {
+    "module": "uploads",
+    "operation": "uploadSingle",
+    "service": "src/features/uploads/services/upload.service.ts"
+  },
+  {
+    "module": "uploads",
+    "operation": "uploadMultiple",
+    "service": "src/features/uploads/services/upload.service.ts"
+  }
+]

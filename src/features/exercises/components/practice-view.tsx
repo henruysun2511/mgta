@@ -1,0 +1,271 @@
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { z } from "zod";
+import { toast } from "sonner";
+import type { Attempt, Exercise } from "@/types/domain";
+import { useAuthStore } from "@/features/auth/store/useAuthStore";
+import {
+  useAttempt,
+  useExerciseDetail,
+  useSubmitExercise,
+} from "../queries/use-exercise-query";
+import { useConfirm } from "@/components/common/confirm-dialog";
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+} from "@/components/common/states";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { getAttemptDeadline } from "@/lib/date";
+import { errorMessage } from "@/lib/api-error";
+export function PracticeView({ id }: { id: string }) {
+  const exercise = useExerciseDetail(id);
+  const attempt = useAttempt(id, Boolean(exercise.data));
+  if (exercise.isPending || (exercise.data && attempt.isPending))
+    return <LoadingState />;
+  if (exercise.error || attempt.error)
+    return (
+      <ErrorState
+        message={errorMessage(exercise.error || attempt.error)}
+        retry={() => {
+          void exercise.refetch();
+          void attempt.refetch();
+        }}
+      />
+    );
+  if (!exercise.data || !attempt.data)
+    return <EmptyState message="Không tìm thấy lượt làm bài" />;
+  return (
+    <AttemptWorkspace
+      key={attempt.data._id}
+      exercise={exercise.data}
+      attempt={attempt.data}
+    />
+  );
+}
+const draftSchema = z.record(z.string(), z.string());
+function AttemptWorkspace({
+  exercise,
+  attempt,
+}: {
+  exercise: Exercise;
+  attempt: Attempt;
+}) {
+  const accountId = useAuthStore((state) => state.user?.accountId);
+  const key = `mgta:attempt:${accountId}:${exercise._id}:${attempt.startTime}`;
+  const [answers, setAnswers] = useState<Record<string, string>>(() => {
+    if (typeof window === "undefined") return {};
+    try {
+      return draftSchema.parse(JSON.parse(sessionStorage.getItem(key) || "{}"));
+    } catch {
+      return {};
+    }
+  });
+  const answersRef = useRef(answers);
+  const locked = useRef(false);
+  const completed = useRef(false);
+  const timeoutHandled = useRef(false);
+  const [selected, setSelected] = useState<number>(
+    exercise.questions[0]?.index ?? 1,
+  );
+  const [pending, setPending] = useState(false);
+  const [done, setDone] = useState(false);
+  const deadline = getAttemptDeadline(attempt);
+  const [remaining, setRemaining] = useState(() =>
+    Math.max(0, Math.ceil((deadline - Date.now()) / 1000)),
+  );
+  const mutation = useSubmitExercise();
+  const confirm = useConfirm();
+  const router = useRouter();
+  useEffect(() => {
+    sessionStorage.setItem(key, JSON.stringify(answers));
+  }, [answers, key]);
+  const submit = useCallback(
+    async (reason: "manual" | "timeout") => {
+      if (locked.current || completed.current) return;
+      locked.current = true;
+      setPending(true);
+      try {
+        if (
+          !(await confirm(
+            reason === "timeout" || Date.now() >= deadline
+              ? "Đã hết giờ. Xác nhận nộp bài?"
+              : "Xác nhận nộp bài?",
+            "Đáp án hiện tại sẽ được gửi để chấm điểm.",
+          ))
+        )
+          return;
+        const response = await mutation.mutateAsync({
+          id: exercise._id,
+          data: {
+            answers: exercise.questions.map((question) => ({
+              index: question.index,
+              answer: answersRef.current[question.index] || "",
+            })),
+          },
+        });
+        const resultId = response.data.data._id;
+        if (!resultId) throw new Error("Máy chủ chưa trả kết quả");
+        completed.current = true;
+        setDone(true);
+        sessionStorage.removeItem(key);
+        toast.success("Nộp bài thành công");
+        router.replace(`/score/${resultId}`);
+      } catch (error) {
+        toast.error(errorMessage(error));
+      } finally {
+        locked.current = false;
+        setPending(false);
+      }
+    },
+    [
+      confirm,
+      deadline,
+      exercise._id,
+      exercise.questions,
+      key,
+      mutation,
+      router,
+    ],
+  );
+  useEffect(() => {
+    const timer = window.setInterval(
+      () =>
+        setRemaining(Math.max(0, Math.ceil((deadline - Date.now()) / 1000))),
+      1000,
+    );
+    return () => window.clearInterval(timer);
+  }, [deadline]);
+  useEffect(() => {
+    if (remaining === 0 && !timeoutHandled.current) {
+      timeoutHandled.current = true;
+      void submit("timeout");
+    }
+  }, [remaining, submit]);
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => {
+      if (!completed.current) {
+        event.preventDefault();
+        event.returnValue = "";
+      }
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, []);
+  const clock = `${Math.floor(remaining / 3600)
+    .toString()
+    .padStart(2, "0")}:${Math.floor((remaining / 60) % 60)
+    .toString()
+    .padStart(2, "0")}:${(remaining % 60).toString().padStart(2, "0")}`;
+  return (
+    <section className="mx-auto max-w-7xl px-5 py-8">
+      <div className="mb-5 flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-bold">{exercise.title}</h1>
+        <Button
+          variant="outline"
+          disabled={pending}
+          onClick={async () => {
+            if (
+              await confirm(
+                "Thoát bài làm?",
+                "Đáp án nháp được giữ trong tab này.",
+              )
+            )
+              router.push(`/exerciseDetail/${exercise._id}`);
+          }}
+        >
+          Thoát
+        </Button>
+      </div>
+      <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
+        <div className="space-y-4">
+          {exercise.images?.map((url, index) => (
+            <img
+              key={`${url}-${index}`}
+              src={url}
+              alt={`Đề bài · Trang ${index + 1}`}
+              className="w-full rounded-lg border"
+            />
+          ))}
+        </div>
+        <aside className="h-fit space-y-5 rounded-xl border bg-card p-5 lg:sticky lg:top-24">
+          <p>Thời gian còn lại</p>
+          <p
+            role="timer"
+            className={`font-mono text-4xl font-bold ${remaining === 0 ? "text-destructive" : ""}`}
+          >
+            {clock}
+          </p>
+          <Button
+            className="w-full"
+            disabled={pending || done}
+            onClick={() => void submit("manual")}
+          >
+            {pending ? "Đang nộp…" : "Nộp bài"}
+          </Button>
+          {remaining === 0 && (
+            <p role="status" className="text-sm text-destructive">
+              Đã hết giờ. Bạn có thể nộp lại nếu lần gửi trước thất bại.
+            </p>
+          )}
+          {[
+            [
+              "Trắc nghiệm",
+              exercise.questions.filter(
+                (question) => question.answer.length === 1,
+              ),
+            ],
+            [
+              "Điền đáp án",
+              exercise.questions.filter(
+                (question) => question.answer.length > 1,
+              ),
+            ],
+          ].map(([title, questions]) => (
+            <div key={String(title)}>
+              <h2 className="mb-3 font-bold">{String(title)}</h2>
+              <div className="flex flex-wrap gap-2">
+                {(questions as Exercise["questions"]).map((question) => (
+                  <Button
+                    key={question.index}
+                    variant={
+                      selected === question.index
+                        ? "default"
+                        : answers[question.index]
+                          ? "secondary"
+                          : "outline"
+                    }
+                    size="sm"
+                    onClick={() => setSelected(question.index)}
+                  >
+                    {question.index}
+                    {answers[question.index] ? " ✓" : ""}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          ))}
+          <label htmlFor="answer" className="block font-semibold">
+            Câu {selected}
+          </label>
+          <Input
+            id="answer"
+            autoComplete="off"
+            disabled={pending || remaining === 0}
+            value={answers[selected] ?? ""}
+            onChange={(event) => {
+              const next = {
+                ...answersRef.current,
+                [selected]: event.target.value,
+              };
+              answersRef.current = next;
+              setAnswers(next);
+            }}
+          />
+        </aside>
+      </div>
+    </section>
+  );
+}

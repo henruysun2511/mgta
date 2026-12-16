@@ -1,0 +1,92 @@
+{
+  "method": "Gzip estimate of script src files in production homepage HTML; excludes inline RSC payload and prefetch. Same gzip method as Vite build baseline.",
+  "baselineViteEntryGzip": 587550,
+  "nextHomepageScriptsGzip": 309883,
+  "files": [
+    {
+      "url": "/_next/static/chunks/31r1mlm7oxtix.js",
+      "bytes": 30523,
+      "gzip": 8382
+    },
+    {
+      "url": "/_next/static/chunks/1orgourzfrxg_.js",
+      "bytes": 161219,
+      "gzip": 45173
+    },
+    {
+      "url": "/_next/static/chunks/3xqkqqn90049a.js",
+      "bytes": 229533,
+      "gzip": 72258
+    },
+    {
+      "url": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+      "bytes": 10548,
+      "gzip": 4165
+    },
+    {
+      "url": "/_next/static/chunks/12zzghlqdi8c5.js",
+      "bytes": 13756,
+      "gzip": 3515
+    },
+    {
+      "url": "/_next/static/chunks/254qfpzpl1yte.js",
+      "bytes": 29286,
+      "gzip": 12036
+    },
+    {
+      "url": "/_next/static/chunks/3d-ti6vtu7ggp.js",
+      "bytes": 28485,
+      "gzip": 9811
+    },
+    {
+      "url": "/_next/static/chunks/33looqdp29cg-.js",
+      "bytes": 67831,
+      "gzip": 23101
+    },
+    {
+      "url": "/_next/static/chunks/0w072n1yyi4wm.js",
+      "bytes": 35301,
+      "gzip": 9559
+    },
+    {
+      "url": "/_next/static/chunks/1qjfb5jwwqno3.js",
+      "bytes": 147472,
+      "gzip": 49775
+    },
+    {
+      "url": "/_next/static/chunks/14uc2le1gl9sc.js",
+      "bytes": 31126,
+      "gzip": 10834
+    },
+    {
+      "url": "/_next/static/chunks/0pjlj_pp8e9tn.js",
+      "bytes": 2614,
+      "gzip": 1330
+    },
+    {
+      "url": "/_next/static/chunks/1mfnqpo5-oflm.js",
+      "bytes": 5858,
+      "gzip": 2071
+    },
+    {
+      "url": "/_next/static/chunks/1p_lqj75lnqit.js",
+      "bytes": 33623,
+      "gzip": 12373
+    },
+    {
+      "url": "/_next/static/chunks/205ttxwi7byph.js",
+      "bytes": 6555,
+      "gzip": 2172
+    },
+    {
+      "url": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "bytes": 112594,
+      "gzip": 39627
+    },
+    {
+      "url": "/_next/static/chunks/34uj27_zmv66t.js",
+      "bytes": 13247,
+      "gzip": 3701
+    }
+  ]
+}
