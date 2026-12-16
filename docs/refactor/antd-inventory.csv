@@ -1,0 +1,101 @@
+﻿source,components,status
+src/main.jsx,ConfigProvider,NOT_STARTED
+src/components/EmptyState/index.jsx,Empty,NOT_STARTED
+src/components/LoadingState/index.jsx,Spin,NOT_STARTED
+src/components/Nofitications/NofiticationStudent.jsx,Badge | Dropdown,NOT_STARTED
+src/components/NotFound/index.jsx,Button | Result | Space,NOT_STARTED
+src/layouts/AdminLayout.jsx,Button | Menu,NOT_STARTED
+src/layouts/UserLayout.jsx,Button | Dropdown | notification,NOT_STARTED
+src/pages/admin/AccountMana/index.jsx,Button | Input | Pagination | Space,NOT_STARTED
+src/pages/admin/AccountMana/childrens/AccountCreateModal.jsx,Button | Col | Form | Input | Modal | Select,NOT_STARTED
+src/pages/admin/AccountMana/childrens/AccountFilter.jsx,Input | Select | Space,NOT_STARTED
+src/pages/admin/AccountMana/childrens/AccountTable.jsx,Button | Space | Table | Tooltip,NOT_STARTED
+src/pages/admin/AccountMana/childrens/AccountUpdateClassModal.jsx,Button | Form | Modal | Select,NOT_STARTED
+src/pages/admin/AccountMana/childrens/AccountUpdatePasswordModal.jsx,Button | Col | Form | Input | Modal,NOT_STARTED
+src/pages/admin/AccountMana/childrens/AccountUpdateRoleModal.jsx,Button | Form | Modal | Select,NOT_STARTED
+src/pages/admin/AccountMana/childrens/AccountWatchDetailModal.jsx,Modal | Table,NOT_STARTED
+src/pages/admin/BlogMana/index.jsx,Button | Pagination | Space,NOT_STARTED
+src/pages/admin/BlogMana/childrens/BlogCreateModal.jsx,Button | Form | Input | Modal | Spin | Upload,NOT_STARTED
+src/pages/admin/BlogMana/childrens/BlogFilter.jsx,DatePicker | Input | Select | Space,NOT_STARTED
+src/pages/admin/BlogMana/childrens/BlogItem.jsx,Image,NOT_STARTED
+src/pages/admin/BlogMana/childrens/BlogTable.jsx,Space | Table | Tooltip,NOT_STARTED
+src/pages/admin/BlogMana/childrens/BlogUpdateModal.jsx,Button | Form | Input | Modal | Spin | Upload,NOT_STARTED
+src/pages/admin/BlogMana/childrens/BlogWatchDetailModal.jsx,Modal,NOT_STARTED
+src/pages/admin/ClassMana/ClassTab.jsx,Tabs,NOT_STARTED
+src/pages/admin/ClassMana/index.jsx,Button | Form | Input | Modal | Tabs,NOT_STARTED
+src/pages/admin/ClassMana/ClassExerciseMana/index.jsx,Button | Pagination | Space,NOT_STARTED
+src/pages/admin/ClassMana/ClassExerciseMana/childrens/ClassExerciseCreateModal.jsx,Button | Col | DatePicker | Form | Modal | Select,NOT_STARTED
+src/pages/admin/ClassMana/ClassExerciseMana/childrens/ClassExerciseTable.jsx,Space | Table | Tooltip,NOT_STARTED
+src/pages/admin/ClassMana/ClassExerciseMana/childrens/ClassExerciseUpdateModal.jsx,Button | Col | DatePicker | Form | Modal | Select,NOT_STARTED
+src/pages/admin/ClassMana/ClassStudentMana/index.jsx,Pagination | Space,NOT_STARTED
+src/pages/admin/ClassMana/ClassStudentMana/childrens/ClassStudentChangeClassModal.jsx,Button | Col | Form | Modal | Select,NOT_STARTED
+src/pages/admin/ClassMana/ClassStudentMana/childrens/ClassStudentFilter.jsx,Input | Select | Space,NOT_STARTED
+src/pages/admin/ClassMana/ClassStudentMana/childrens/ClassStudentTable.jsx,Space | Table | Tooltip,NOT_STARTED
+src/pages/admin/ClassMana/ClassStudentMana/childrens/ClassStudentUpdateModal.jsx,Button | Col | Form | Input | Modal | Row,NOT_STARTED
+src/pages/admin/ClassScheduleMana/index.jsx,Tabs,NOT_STARTED
+src/pages/admin/ClassScheduleMana/ScheduleMana/index.jsx,Button | Pagination | Space,NOT_STARTED
+src/pages/admin/ClassScheduleMana/ScheduleMana/childrens/ClassScheduleCreateModal.jsx,Button | Col | DatePicker | Form | Input | Modal | Select,NOT_STARTED
+src/pages/admin/ClassScheduleMana/ScheduleMana/childrens/ClassScheduleFilter.jsx,DatePicker | Input | Select | Space,NOT_STARTED
+src/pages/admin/ClassScheduleMana/ScheduleMana/childrens/ClassScheduleTable.jsx,Space | Table | Tooltip,NOT_STARTED
+src/pages/admin/ClassScheduleMana/ScheduleMana/childrens/ClassScheduleUpdateModal.jsx,Button | Col | DatePicker | Form | Input | Modal | Select,NOT_STARTED
+src/pages/admin/ClassScheduleMana/SessionMana/index.jsx,Button | Space,NOT_STARTED
+src/pages/admin/ClassScheduleMana/SessionMana/childrens/ClassSessionCreateModal.jsx,Button | Col | Form | Input | Modal | TimePicker,NOT_STARTED
+src/pages/admin/ClassScheduleMana/SessionMana/childrens/ClassSessionFilter.jsx,Input | Select | Space,NOT_STARTED
+src/pages/admin/ClassScheduleMana/SessionMana/childrens/ClassSessionTable.jsx,Space | Table | Tooltip,NOT_STARTED
+src/pages/admin/ClassScheduleMana/SessionMana/childrens/ClassSessionUpdateModal.jsx,Button | Col | Form | Input | Modal | TimePicker,NOT_STARTED
+src/pages/admin/ExerciseMana/index.jsx,Button | Col | Pagination | Row | Space,NOT_STARTED
+src/pages/admin/ExerciseMana/childrens/ExerciseCreateModal.jsx,Button | Col | Form | Input | InputNumber | Modal | Row | Select | Upload,NOT_STARTED
+src/pages/admin/ExerciseMana/childrens/ExerciseFilter.jsx,Checkbox | Input | Space,NOT_STARTED
+src/pages/admin/ExerciseMana/childrens/ExerciseKeyModal.jsx,Input | Modal | Spin | Table,NOT_STARTED
+src/pages/admin/ExerciseMana/ExerciseDetailMana/index.jsx,Button | Tabs,NOT_STARTED
+src/pages/admin/ExerciseMana/ExerciseDetailMana/childrens/ExerciseEditModal.jsx,Button | Col | Form | Input | InputNumber | Modal | Row | Select,NOT_STARTED
+src/pages/admin/ExerciseMana/ExerciseDetailMana/childrens/ExerciseImageList.jsx,Button | Col | Form | Image | Modal | Row | Spin | Upload,NOT_STARTED
+src/pages/admin/ExerciseMana/ExerciseDetailMana/childrens/ExerciseQuestionTable.jsx,Button | Input | Table,NOT_STARTED
+src/pages/admin/ExerciseMana/SkillMana/index.jsx,Button,NOT_STARTED
+src/pages/admin/ExerciseMana/SkillMana/childrens/SkillCreateModal.jsx,Button | Col | Form | Input | Modal,NOT_STARTED
+src/pages/admin/ExerciseMana/SkillMana/childrens/SkillTable.jsx,Space | Table | Tooltip,NOT_STARTED
+src/pages/admin/ExerciseMana/SkillMana/childrens/SkillUpdateModal.jsx,Button | Col | Form | Input | Modal,NOT_STARTED
+src/pages/admin/Overview/index.jsx,Image | Tooltip,NOT_STARTED
+src/pages/admin/Overview/SettingUpdateModal.jsx,Button | Col | Form | Input | Modal | Spin | Upload,NOT_STARTED
+src/pages/admin/PermissionRoleMana/index.jsx,Tabs,NOT_STARTED
+src/pages/admin/PermissionRoleMana/PermissionMana/index.jsx,Button | Pagination | Space,NOT_STARTED
+src/pages/admin/PermissionRoleMana/PermissionMana/childrens/PermissionCard.jsx,Button | Tooltip,NOT_STARTED
+src/pages/admin/PermissionRoleMana/PermissionMana/childrens/PermissionCreateModal.jsx,Button | Col | Form | Input | Modal | Select,NOT_STARTED
+src/pages/admin/PermissionRoleMana/PermissionMana/childrens/PermissionUpdateModal.jsx,Button | Col | Form | Input | Modal | Select,NOT_STARTED
+src/pages/admin/PermissionRoleMana/RoleMana/index.jsx,Button | Space,NOT_STARTED
+src/pages/admin/PermissionRoleMana/RoleMana/childrens/PermissionCard.jsx,Checkbox,NOT_STARTED
+src/pages/admin/PermissionRoleMana/RoleMana/childrens/RoleCard.jsx,Button | Tooltip,NOT_STARTED
+src/pages/admin/PermissionRoleMana/RoleMana/childrens/RoleCreateModal.jsx,Button | Col | Form | Input | Modal | Pagination,NOT_STARTED
+src/pages/admin/PermissionRoleMana/RoleMana/childrens/RoleUpdateModal.jsx,Button | Col | Form | Input | Modal | Pagination,NOT_STARTED
+src/pages/admin/RecycleBin/index.jsx,Tabs,NOT_STARTED
+src/pages/admin/RecycleBin/RecycleAccount/index.jsx,Button | Pagination | Space,NOT_STARTED
+src/pages/admin/RecycleBin/RecycleAccount/childrens/RecycleAccountTable.jsx,Space | Table | Tooltip,NOT_STARTED
+src/pages/admin/RecycleBin/RecycleBlog/index.jsx,Button | Pagination | Space,NOT_STARTED
+src/pages/admin/RecycleBin/RecycleBlog/childrens/RecycleBlogTable.jsx,Space | Table | Tooltip,NOT_STARTED
+src/pages/admin/ScoreMana/index.jsx,Pagination | Space,NOT_STARTED
+src/pages/admin/ScoreMana/childrens/ScoreFilter.jsx,Input | Select | Space,NOT_STARTED
+src/pages/admin/ScoreMana/childrens/ScoreTable.jsx,Space | Table | Tooltip,NOT_STARTED
+src/pages/admin/ScoreMana/childrens/ScoreWatchDetailModal.jsx,Modal | Table,NOT_STARTED
+src/pages/auth/ForgotPassword/ForgotPassword/index.jsx,Form | Input,NOT_STARTED
+src/pages/auth/ForgotPassword/Otp/index.jsx,Form | Input | Statistic,NOT_STARTED
+src/pages/auth/ForgotPassword/ResetPassword/index.jsx,Form | Input,NOT_STARTED
+src/pages/auth/Login/index.jsx,Form | Input,NOT_STARTED
+src/pages/auth/Register/index.jsx,Form | Input | Select,NOT_STARTED
+src/pages/client/AboutUs/childrens/section2.jsx,Col | Row,NOT_STARTED
+src/pages/client/AboutUs/childrens/section3.jsx,Col | Row,NOT_STARTED
+src/pages/client/AboutUs/childrens/section7.jsx,Collapse,NOT_STARTED
+src/pages/client/Blog/BlogDetail/index.jsx,Image,NOT_STARTED
+src/pages/client/Blog/childrens/section2.jsx,Col | Input | Row,NOT_STARTED
+src/pages/client/Curriculum/childrens/section1.jsx,Col | Row,NOT_STARTED
+src/pages/client/Curriculum/childrens/section2.jsx,Tabs,NOT_STARTED
+src/pages/client/Curriculum/childrens/StudentClassZoom/StudentClassZoom.jsx,Calendar | Col | Row,NOT_STARTED
+src/pages/client/Curriculum/childrens/StudentExercise/StudentExercise.jsx,Checkbox | Col | Input | Pagination | Row | Space,NOT_STARTED
+src/pages/client/ExerciseDetail/index.jsx,Col | Row | Table,NOT_STARTED
+src/pages/client/ExerciseDetail/childrens/ExerciseDetailComment.jsx,Button | Col | Form | Input | Row,NOT_STARTED
+src/pages/client/Home/childrens/section3.jsx,Col | Row,NOT_STARTED
+src/pages/client/Home/childrens/section7.jsx,Col | Row,NOT_STARTED
+src/pages/client/Practice/index.jsx,Col | Input | Row | Space | Statistic,NOT_STARTED
+src/pages/client/Profile/childrens/PasswordUpdateModal.jsx,Button | Col | Form | Input | Modal,NOT_STARTED
+src/pages/client/Profile/childrens/ProfileUpdateModal.jsx,Button | Col | Form | Input | Modal | Spin | Upload,NOT_STARTED
+src/pages/client/Profile/childrens/section2.jsx,Col | Pagination | Row | Space | Table | Tooltip,NOT_STARTED
+src/pages/client/Score/index.jsx,Col | Row,NOT_STARTED
