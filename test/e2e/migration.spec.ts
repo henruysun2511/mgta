@@ -300,6 +300,24 @@ test("receives all seven realtime event names", async ({ page, request }) => {
     page.getByRole("button", { name: "Thông báo, 7 mới", exact: true }),
   ).toBeVisible();
 });
+test("realtime comes back after the connection drops with an expired token", async ({
+  page,
+  request,
+}) => {
+  const api = "http://127.0.0.1:4401/api/v1";
+  const clients = async () =>
+    (await (await request.get(`${api}/__clients`)).json()).data;
+  await auth(page);
+  await page.goto("/profile");
+  await expect.poll(clients).toBe(1);
+  await request.post(`${api}/__drop`);
+  await expect.poll(clients).toBe(0);
+  await expect.poll(clients).toBe(1);
+  await request.post(`${api}/__emit`, { data: { event: "new_schedule" } });
+  await expect(
+    page.getByRole("button", { name: "Thông báo, 1 mới", exact: true }),
+  ).toBeVisible();
+});
 test("a failed create keeps the dialog and entered values", async ({
   page,
 }) => {

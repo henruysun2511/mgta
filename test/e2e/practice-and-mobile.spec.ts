@@ -32,7 +32,8 @@ test("score sorting uses the backend sort syntax", async ({ page }) => {
   const request = page.waitForRequest((item) =>
     item.url().includes("sort=-score"),
   );
-  await page.getByLabel("Sắp xếp").selectOption({ label: "Điểm giảm dần" });
+  await page.getByLabel("Sắp xếp").click();
+  await page.getByRole("option", { name: "Điểm giảm dần" }).click();
   await request;
 });
 test("guests load the site settings", async ({ page }) => {

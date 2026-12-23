@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,6 +8,7 @@ import { getQueryClient } from "@/lib/query-client";
 import { useAuthStore } from "@/features/auth/store/useAuthStore";
 import { getSessionUser } from "@/lib/session";
 import { getSocket } from "@/lib/socket-client";
+import { refreshSession } from "@/lib/api-client";
 import auth from "@/features/auth/services/auth.service";
 export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
@@ -50,12 +51,25 @@ export function Providers({ children }: { children: ReactNode }) {
     });
   }, []);
   const token = useAuthStore((state) => state.accessToken);
+  const refreshed = useRef(false);
   useEffect(() => {
     if (!token) return;
     const socket = getSocket();
+    const connected = () => {
+      refreshed.current = false;
+    };
+    // Bị server từ chối (token hết hạn) thì socket.io không tự nối lại: xin token mới
+    // để effect này chạy lại. Chỉ xin một lần cho tới khi nối được, tránh lặp vô hạn.
+    const rejected = (error: Error) => {
+      if (error.message !== "Authentication error" || refreshed.current) return;
+      refreshed.current = true;
+      void refreshSession().catch(() => {});
+    };
+    socket.on("connect", connected).on("connect_error", rejected);
     socket.auth = { token };
     socket.connect();
     return () => {
+      socket.off("connect", connected).off("connect_error", rejected);
       socket.disconnect();
     };
   }, [token]);

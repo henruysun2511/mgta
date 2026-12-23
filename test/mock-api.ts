@@ -167,6 +167,15 @@ const server = createServer(async (req, res) => {
     send(io.of("/").sockets.size);
     return;
   }
+  // Token đang dùng hết hạn rồi kết nối bị rớt
+  if (path === "__drop") {
+    for (const socket of io.of("/").sockets.values()) {
+      expired.add(socket.handshake.auth.token);
+      socket.conn.close();
+    }
+    send(null);
+    return;
+  }
   if (path === "__emit" && typeof body.event === "string") {
     io.emit(body.event, { message: "Thông báo realtime thử nghiệm" });
     send(null);
@@ -194,7 +203,7 @@ const server = createServer(async (req, res) => {
   }
   if (path === "auth/refresh-token") {
     send({
-      accessToken: token(req.headers.cookie?.includes("mockRole=admin")),
+      accessToken: `${token(req.headers.cookie?.includes("mockRole=admin"))}${Date.now()}`,
     });
     return;
   }
@@ -380,6 +389,14 @@ const server = createServer(async (req, res) => {
 const io = new Server(server, {
   cors: { origin: "http://127.0.0.1:3100", credentials: true },
 });
+const expired = new Set<unknown>();
+io.use((socket, next) =>
+  next(
+    expired.has(socket.handshake.auth.token)
+      ? new Error("Authentication error")
+      : undefined,
+  ),
+);
 server.listen(4401, "127.0.0.1", () =>
   console.log("Mock API ready on 4401 (test data only)"),
 );
