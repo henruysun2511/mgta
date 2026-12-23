@@ -6,6 +6,7 @@ import {
   ResourceView,
   type ResourceDefinition,
 } from "@/features/shared/components/resource-view";
+import { displayScore } from "@/lib/score";
 import { useLookup } from "@/features/shared/queries/use-lookups";
 import exercises from "@/features/exercises/services/exercise.service";
 import {
@@ -37,7 +38,12 @@ export function ResultsAdminView() {
         title: "Bài tập",
         render: (row) => refLabel(row.exerciseId),
       },
-      { key: "score", title: "Điểm", render: (row) => row.score },
+      {
+        key: "score",
+        title: "Điểm",
+        render: (row) =>
+          `${displayScore(row.score)}${row.isLate ? " · Nộp muộn" : ""}`,
+      },
       { key: "duration", title: "Phút", render: (row) => row.duration },
     ],
     load: async (params) =>

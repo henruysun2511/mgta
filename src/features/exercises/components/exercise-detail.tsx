@@ -7,13 +7,13 @@ import {
   useStartExercise,
 } from "../queries/use-exercise-query";
 import { CommentsView } from "@/features/comments/components/comments-view";
-import { ImageGallery } from "@/components/common/image-gallery";
 import {
   ErrorState,
   LoadingState,
   EmptyState,
 } from "@/components/common/states";
 import { errorMessage } from "@/lib/api-error";
+import { displayScore } from "@/lib/score";
 import { Button } from "@/components/ui/button";
 import { refLabel } from "@/types/domain";
 export function ExerciseDetail({ id }: { id: string }) {
@@ -56,6 +56,9 @@ export function ExerciseDetail({ id }: { id: string }) {
                 ).length
               }
             </p>
+            <p className="text-sm text-muted-foreground">
+              Đề bài hiện khi bạn bắt đầu. Hết giờ, hệ thống tự thu bài.
+            </p>
             <Button
               disabled={start.isPending}
               onClick={async () => {
@@ -71,7 +74,6 @@ export function ExerciseDetail({ id }: { id: string }) {
               {start.isPending ? "Đang mở bài…" : "Bắt đầu luyện tập"}
             </Button>
           </div>
-          <ImageGallery images={exercise.images ?? []} title={exercise.title} />
           <CommentsView exerciseId={id} />
         </div>
         <aside className="space-y-4">
@@ -91,7 +93,7 @@ export function ExerciseDetail({ id }: { id: string }) {
                     #{index + 1} · {refLabel(result.studentId)}
                   </strong>
                   <p>
-                    {result.score}/10 · {result.duration} phút
+                    {displayScore(result.score)}/10 · {result.duration} phút
                   </p>
                 </li>
               ))}

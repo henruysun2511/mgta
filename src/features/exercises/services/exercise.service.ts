@@ -43,6 +43,8 @@ const exerciseService = {
     http.get<Result[]>(`${clientPrefix}/ranking/${exerciseId}`, { params }),
   startExercise: (id: string) =>
     http.post<Attempt>(`${clientPrefix}/start/${id}`, {}),
+  saveDraft: (id: string, data: SubmitInput) =>
+    http.patch<null>(`${clientPrefix}/draft/${id}`, data),
   submitExercise: (id: string, data: SubmitInput) =>
     http.post<Result>(`${clientPrefix}/submit/${id}`, data),
 };

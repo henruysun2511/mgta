@@ -25,6 +25,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Pager } from "@/components/common/pagination";
 import { arrayPage } from "@/lib/pagination";
+import { displayScore } from "@/lib/score";
 import { displayDate, inputDate, inputTime } from "@/lib/date";
 export function CurriculumView() {
   const session = useAuthStore();
@@ -119,8 +120,8 @@ export function CurriculumView() {
                   href={`/score/${result._id}`}
                   className="rounded-lg border p-4"
                 >
-                  {refLabel(result.exerciseId)} · {result.score}/10 · Xem kết
-                  quả →
+                  {refLabel(result.exerciseId)} · {displayScore(result.score)}
+                  /10 · Xem kết quả →
                 </Link>
               ))}
             </div>

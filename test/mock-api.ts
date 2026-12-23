@@ -87,7 +87,8 @@ const result = {
   _id: id,
   exerciseId: exercise,
   studentId: student,
-  score: 5,
+  score: 3.3333333333333335,
+  isLate: true,
   duration: 2,
   correctCount: 1,
   incorrectCount: 1,
@@ -303,6 +304,7 @@ const server = createServer(async (req, res) => {
       // The real API never reveals answers to students.
       send({
         ...exercise,
+        images: undefined,
         questions: exercise.questions.map(({ index, answer }) => ({
           index,
           isMultipleChoice: answer.length === 1,
@@ -327,11 +329,17 @@ const server = createServer(async (req, res) => {
       startTime: new Date().toISOString(),
       duration: 30,
       totalQuestion: 2,
-      expireAt: new Date(Date.now() + 3600_000).toISOString(),
+      images: exercise.images,
+      answers: [],
       exerciseId: id,
       accountId,
     };
     send(attempt, 201);
+    return;
+  }
+  if (/^exercise\/draft\//.test(path)) {
+    if (attempt) attempt.answers = body.answers;
+    send(null);
     return;
   }
   if (/^exercise\/submit\//.test(path)) {

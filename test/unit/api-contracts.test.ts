@@ -60,6 +60,6 @@ describe("request parity with the pre-migration services", () => {
       (count, service) => count + Object.keys(service).length,
       0,
     );
-    expect(actual).toBe(93);
+    expect(actual).toBe(94);
   });
 });
