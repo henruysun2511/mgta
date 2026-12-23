@@ -242,7 +242,10 @@ test("submits the current answers once and shows the server result", async ({
 }) => {
   await auth(page);
   await page.goto(`/practice/${id}`);
-  await page.getByLabel("Câu 1", { exact: true }).fill("A");
+  await page
+    .getByRole("radiogroup", { name: "Câu 1" })
+    .getByRole("radio", { name: "A" })
+    .check();
   const submission = page.waitForRequest(
     (req) => req.method() === "POST" && req.url().includes("/exercise/submit/"),
   );

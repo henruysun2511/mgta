@@ -5,19 +5,24 @@ export interface Question {
   answer: string;
 }
 
+export interface ExerciseQuestion extends Question {
+  /** What students choose from. Empty: they write the answer. */
+  options: string[];
+}
+
 export interface Exercise extends Entity {
   title: string;
   unit: number;
   skillId: Ref<Skill>[];
   images: string[];
-  questions: Question[];
+  questions: ExerciseQuestion[];
   duration: number;
   totalQuestion: number;
 }
 
-/** What students receive: the kind of each question, never its answer. */
+/** What students receive: the choices of each question, never its answer. */
 export interface ExercisePaper extends Omit<Exercise, "questions" | "images"> {
-  questions: { index: number; isMultipleChoice: boolean }[];
+  questions: Omit<ExerciseQuestion, "answer">[];
 }
 
 export interface Attempt extends Entity {

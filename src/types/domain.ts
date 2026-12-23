@@ -8,6 +8,7 @@ export type { Student } from "@/features/students/types/students.types";
 export type { Skill } from "@/features/skills/types/skills.types";
 export type {
   Question,
+  ExerciseQuestion,
   Exercise,
   ExercisePaper,
   Attempt,

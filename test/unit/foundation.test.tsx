@@ -59,7 +59,7 @@ describe("typed foundations", () => {
       images: ["a.png"],
       duration: 30,
       totalQuestion: 1,
-      questions: [{ index: 1, answer: "A" }],
+      questions: [{ index: 1, answer: "A", options: ["A", "B"] }],
     };
     expect(exerciseSchema.safeParse(valid).success).toBe(true);
     expect(
@@ -72,6 +72,25 @@ describe("typed foundations", () => {
         questions: [...valid.questions, ...valid.questions],
       }).success,
     ).toBe(false);
+  });
+  it("names the questions whose answer is missing or not one of the choices", () => {
+    const parsed = exerciseSchema.safeParse({
+      title: "A",
+      unit: 1,
+      skillId: ["s"],
+      images: ["a.png"],
+      duration: 30,
+      totalQuestion: 4,
+      questions: [
+        { index: 1, answer: "Not given", options: ["True", "Not given"] },
+        { index: 2, answer: "E", options: ["A", "B"] },
+        { index: 3, answer: " ", options: [] },
+        { index: 4, answer: "is not", options: [] },
+      ],
+    });
+    expect(parsed.error?.issues).toMatchObject([
+      { path: ["questions"], message: "Chưa có đáp án cho câu 2, 3" },
+    ]);
   });
   it("rejects an array where the backend expects a single profile image URL", () => {
     const valid = {

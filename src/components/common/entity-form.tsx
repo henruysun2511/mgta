@@ -18,7 +18,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { SelectDropdown } from "@/components/ui/select";
 import { ImagePicker } from "./image-picker";
 import { PasswordInput } from "./password-input";
-import type { Question } from "@/types/domain";
+import { QuestionFields } from "./question-fields";
 const RichEditor = dynamic(() => import("./rich-editor"), {
   ssr: false,
   loading: () => <p>Đang tải trình soạn thảo…</p>,
@@ -226,79 +226,5 @@ export function EntityForm<T extends FieldValues>({
         {pending || form.formState.isSubmitting ? "Đang lưu…" : submitLabel}
       </Button>
     </form>
-  );
-}
-function QuestionFields({
-  value,
-  onChange,
-  disabled,
-}: {
-  value: Question[];
-  onChange: (value: Question[]) => void;
-  disabled: boolean;
-}) {
-  return (
-    <div className="space-y-2">
-      {value.map((question, index) => (
-        <div key={index} className="flex items-center gap-2">
-          <Input
-            type="number"
-            aria-label={`Số câu ${index + 1}`}
-            value={question.index}
-            disabled={disabled}
-            onChange={(event) =>
-              onChange(
-                value.map((item, position) =>
-                  position === index
-                    ? { ...item, index: Number(event.target.value) }
-                    : item,
-                ),
-              )
-            }
-            className="w-24"
-          />
-          <Input
-            aria-label={`Đáp án câu ${question.index}`}
-            value={question.answer}
-            disabled={disabled}
-            onChange={(event) =>
-              onChange(
-                value.map((item, position) =>
-                  position === index
-                    ? { ...item, answer: event.target.value }
-                    : item,
-                ),
-              )
-            }
-          />
-          <Button
-            type="button"
-            variant="outline"
-            disabled={disabled}
-            onClick={() =>
-              onChange(value.filter((_, position) => position !== index))
-            }
-          >
-            Bỏ
-          </Button>
-        </div>
-      ))}
-      <Button
-        type="button"
-        variant="outline"
-        disabled={disabled}
-        onClick={() =>
-          onChange([
-            ...value,
-            {
-              index: Math.max(0, ...value.map((item) => item.index)) + 1,
-              answer: "",
-            },
-          ])
-        }
-      >
-        Thêm câu hỏi
-      </Button>
-    </div>
   );
 }

@@ -17,6 +17,7 @@ import {
   ErrorState,
   LoadingState,
 } from "@/components/common/states";
+import { ChoiceGroup } from "@/components/common/choice-group";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getAttemptDeadline } from "@/lib/date";
@@ -75,9 +76,9 @@ function AttemptWorkspace({
   const timeoutHandled = useRef(false);
   // Closes any open confirmation when time runs out.
   const [dialogs] = useState(() => new AbortController());
-  const [selected, setSelected] = useState<number>(
-    exercise.questions[0]?.index ?? 1,
-  );
+  const choices = exercise.questions.filter(({ options }) => options.length);
+  const written = exercise.questions.filter(({ options }) => !options.length);
+  const [selected, setSelected] = useState(written[0]?.index);
   const [pending, setPending] = useState(false);
   const [done, setDone] = useState(false);
   const deadline = getAttemptDeadline(attempt);
@@ -190,6 +191,12 @@ function AttemptWorkspace({
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, []);
+  const answer = (index: number, value: string) => {
+    const next = { ...answersRef.current, [index]: value };
+    answersRef.current = next;
+    setAnswers(next);
+  };
+  const closed = pending || remaining === 0;
   const clock = `${Math.floor(remaining / 3600)
     .toString()
     .padStart(2, "0")}:${Math.floor((remaining / 60) % 60)
@@ -227,7 +234,7 @@ function AttemptWorkspace({
             />
           ))}
         </div>
-        <aside className="h-fit space-y-5 rounded-xl border bg-card p-5 lg:sticky lg:top-24">
+        <aside className="flex h-fit flex-col gap-5 rounded-xl border bg-card p-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)]">
           <p>Thời gian còn lại</p>
           <p
             role="timer"
@@ -248,60 +255,64 @@ function AttemptWorkspace({
               trong hồ sơ của bạn.
             </p>
           )}
-          {[
-            [
-              "Trắc nghiệm",
-              exercise.questions.filter(
-                (question) => question.isMultipleChoice,
-              ),
-            ],
-            [
-              "Điền đáp án",
-              exercise.questions.filter(
-                (question) => !question.isMultipleChoice,
-              ),
-            ],
-          ].map(([title, questions]) => (
-            <div key={String(title)}>
-              <h2 className="mb-3 font-bold">{String(title)}</h2>
-              <div className="flex flex-wrap gap-2">
-                {(questions as ExercisePaper["questions"]).map((question) => (
-                  <Button
-                    key={question.index}
-                    variant={
-                      selected === question.index
-                        ? "default"
-                        : answers[question.index]
-                          ? "secondary"
-                          : "outline"
-                    }
-                    size="sm"
-                    onClick={() => setSelected(question.index)}
-                  >
-                    {question.index}
-                    {answers[question.index] ? " ✓" : ""}
-                  </Button>
-                ))}
+          {/* The questions scroll on their own so the clock stays in view. */}
+          <div className="space-y-5 lg:-mx-2 lg:min-h-0 lg:overflow-y-auto lg:px-2 lg:pb-1">
+            {choices.length > 0 && (
+              <div>
+                <h2 className="mb-3 font-bold">Trắc nghiệm</h2>
+                <div className="space-y-3">
+                  {choices.map(({ index, options }) => (
+                    <div key={index} className="flex items-start gap-3">
+                      <span className="w-14 shrink-0 leading-9 font-semibold">
+                        Câu {index}
+                      </span>
+                      <ChoiceGroup
+                        label={`Câu ${index}`}
+                        options={options}
+                        value={answers[index] ?? ""}
+                        disabled={closed}
+                        onChange={(value) => answer(index, value)}
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
-          <label htmlFor="answer" className="block font-semibold">
-            Câu {selected}
-          </label>
-          <Input
-            id="answer"
-            autoComplete="off"
-            disabled={pending || remaining === 0}
-            value={answers[selected] ?? ""}
-            onChange={(event) => {
-              const next = {
-                ...answersRef.current,
-                [selected]: event.target.value,
-              };
-              answersRef.current = next;
-              setAnswers(next);
-            }}
-          />
+            )}
+            {selected !== undefined && (
+              <div className="space-y-3">
+                <h2 className="font-bold">Điền đáp án</h2>
+                <div className="flex flex-wrap gap-2">
+                  {written.map(({ index }) => (
+                    <Button
+                      key={index}
+                      variant={
+                        selected === index
+                          ? "default"
+                          : answers[index]
+                            ? "secondary"
+                            : "outline"
+                      }
+                      size="sm"
+                      onClick={() => setSelected(index)}
+                    >
+                      {index}
+                      {answers[index] ? " ✓" : ""}
+                    </Button>
+                  ))}
+                </div>
+                <label htmlFor="answer" className="block font-semibold">
+                  Câu {selected}
+                </label>
+                <Input
+                  id="answer"
+                  autoComplete="off"
+                  disabled={closed}
+                  value={answers[selected] ?? ""}
+                  onChange={(event) => answer(selected, event.target.value)}
+                />
+              </div>
+            )}
+          </div>
         </aside>
       </div>
     </section>

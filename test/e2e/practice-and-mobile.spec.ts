@@ -45,9 +45,9 @@ test("guests load the site settings", async ({ page }) => {
 test("reload preserves the draft for the server attempt", async ({ page }) => {
   await studentSession(page);
   await page.goto(`/practice/${id}`);
-  await page.getByLabel("Câu 1", { exact: true }).fill("Draft answer");
+  await page.getByLabel("Câu 2", { exact: true }).fill("Draft answer");
   await page.reload();
-  await expect(page.getByLabel("Câu 1", { exact: true })).toHaveValue(
+  await expect(page.getByLabel("Câu 2", { exact: true })).toHaveValue(
     "Draft answer",
   );
 });
@@ -63,15 +63,15 @@ test("answers are saved on the server and survive a new tab", async ({
       item.url().includes("/exercise/draft/") &&
       item.postData()!.includes("Server draft"),
   );
-  await page.getByLabel("Câu 1", { exact: true }).fill("Server draft");
+  await page.getByLabel("Câu 2", { exact: true }).fill("Server draft");
   expect((await saved).postDataJSON().answers).toContainEqual({
-    index: 1,
+    index: 2,
     answer: "Server draft",
   });
   await page.evaluate(() => sessionStorage.clear());
   await page.addInitScript(() => sessionStorage.clear());
   await page.reload();
-  await expect(page.getByLabel("Câu 1", { exact: true })).toHaveValue(
+  await expect(page.getByLabel("Câu 2", { exact: true })).toHaveValue(
     "Server draft",
   );
 });
@@ -90,7 +90,11 @@ test("timeout uses the latest answers and sends only one submission", async ({
   await studentSession(page);
   await page.clock.install();
   await page.goto(`/practice/${id}`);
-  await page.getByLabel("Câu 1", { exact: true }).fill("A");
+  await page
+    .getByRole("radiogroup", { name: "Câu 1" })
+    .getByRole("radio", { name: "A" })
+    .check();
+  await page.getByLabel("Câu 2", { exact: true }).fill("went");
   let count = 0;
   page.on("request", (request) => {
     if (
@@ -110,12 +114,117 @@ test("timeout uses the latest answers and sends only one submission", async ({
   expect((await request).postDataJSON()).toEqual({
     answers: [
       { index: 1, answer: "A" },
-      { index: 2, answer: "" },
+      { index: 2, answer: "went" },
     ],
   });
   await expect(page).toHaveURL(`/score/${id}`);
   await expect(page.getByRole("alertdialog")).toHaveCount(0);
   expect(count).toBe(1);
+});
+test("students tick only the choices each question offers", async ({
+  page,
+}) => {
+  await studentSession(page);
+  await page.route(`**/api/v1/exercise/${id}`, async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    body.data.questions = [
+      { index: 1, options: ["A", "B", "C", "D", "E"] },
+      { index: 2, options: ["True", "False", "Not given"] },
+      { index: 3, options: [] },
+    ];
+    await route.fulfill({ response, json: body });
+  });
+  await page.goto(`/practice/${id}`);
+  const first = page.getByRole("radiogroup", { name: "Câu 1" });
+  const second = page.getByRole("radiogroup", { name: "Câu 2" });
+  await expect(first.getByRole("radio")).toHaveCount(5);
+  await expect(second.getByRole("radio")).toHaveCount(3);
+  await expect(page.getByRole("radiogroup")).toHaveCount(2);
+  await expect(page.getByRole("textbox")).toHaveCount(1);
+  await first.getByRole("radio", { name: "A" }).check();
+  await first.getByRole("radio", { name: "E" }).check();
+  await expect(first.getByRole("radio", { name: "A" })).not.toBeChecked();
+  await second.getByRole("radio", { name: "Not given" }).check();
+  await page.getByLabel("Câu 3", { exact: true }).fill("went");
+  const submission = page.waitForRequest(
+    (item) =>
+      item.method() === "POST" && item.url().includes("/exercise/submit/"),
+  );
+  await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
+  await page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "Xác nhận", exact: true })
+    .click();
+  expect((await submission).postDataJSON().answers).toEqual([
+    { index: 1, answer: "E" },
+    { index: 2, answer: "Not given" },
+    { index: 3, answer: "went" },
+  ]);
+});
+test("teachers see only the fields of the chosen question type", async ({
+  page,
+}) => {
+  await adminSession(page);
+  // Not stored, so that the other tests keep the original exercise.
+  await page.route(`**/api/v1/admin/exercise/${id}`, (route) =>
+    route.request().method() === "PATCH"
+      ? route.fulfill({ json: { data: {} } })
+      : route.continue(),
+  );
+  await page.goto(`/admin/exerciseDetailMana/${id}`);
+  const pick = async (field: string, option: string) => {
+    await page.getByRole("combobox", { name: field, exact: true }).click();
+    await page.getByRole("option", { name: option, exact: true }).click();
+  };
+  const choices = page.getByRole("combobox", { name: /^Số lựa chọn/ });
+  const first = page.getByRole("radiogroup", { name: "Đáp án câu 1" });
+  // Question 2 is a written answer: no choices, only a text box.
+  await expect(choices).toHaveCount(1);
+  await expect(page.getByRole("radiogroup")).toHaveCount(1);
+  await expect(page.getByRole("textbox", { name: "Đáp án câu 2" })).toHaveValue(
+    "hello",
+  );
+  await expect(first.getByRole("radio", { name: "A" })).toBeChecked();
+
+  await pick("Số lựa chọn câu 1", "5 (A–E)");
+  await first.getByRole("radio", { name: "E" }).check();
+  await pick("Dạng câu 2", "True / False / Not given");
+  await expect(choices).toHaveCount(1);
+  await expect(page.getByRole("textbox", { name: "Đáp án câu 2" })).toHaveCount(
+    0,
+  );
+  const save = page.getByRole("button", { name: "Lưu thông tin" });
+  await save.click();
+  await expect(page.getByText("Chưa có đáp án cho câu 2")).toBeVisible();
+  await page
+    .getByRole("radiogroup", { name: "Đáp án câu 2" })
+    .getByRole("radio", { name: "Not given" })
+    .check();
+  const saved = page.waitForRequest(
+    (item) =>
+      item.method() === "PATCH" && item.url().includes("/admin/exercise/"),
+  );
+  await save.click();
+  expect((await saved).postDataJSON().questions).toEqual([
+    { index: 1, answer: "E", options: ["A", "B", "C", "D", "E"] },
+    {
+      index: 2,
+      answer: "Not given",
+      options: ["True", "False", "Not given"],
+    },
+  ]);
+});
+test("a new question repeats the type of the one before it", async ({
+  page,
+}) => {
+  await adminSession(page);
+  await page.goto(`/admin/exerciseDetailMana/${id}`);
+  await page.getByRole("button", { name: "Thêm câu hỏi" }).click();
+  await expect(page.getByRole("textbox", { name: "Đáp án câu 3" })).toHaveValue(
+    "",
+  );
+  await expect(page.getByRole("radiogroup")).toHaveCount(1);
 });
 test("exercise page groups questions without knowing the answers", async ({
   page,

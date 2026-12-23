@@ -51,8 +51,8 @@ const exercise = {
   totalQuestion: 2,
   images: ["/assets/images/gv.png"],
   questions: [
-    { index: 1, answer: "A" },
-    { index: 2, answer: "hello" },
+    { index: 1, answer: "A", options: ["A", "B", "C", "D"] },
+    { index: 2, answer: "hello", options: [] },
   ],
 };
 const session = {
@@ -305,9 +305,10 @@ const server = createServer(async (req, res) => {
       send({
         ...exercise,
         images: undefined,
-        questions: exercise.questions.map(({ index, answer }) => ({
+        questions: exercise.questions.map(({ index, options }) => ({
           index,
-          isMultipleChoice: answer.length === 1,
+          isMultipleChoice: options.length > 0,
+          options,
         })),
       });
       return;
