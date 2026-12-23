@@ -19,12 +19,28 @@ export default function Section3() {
           <div className="section-3__wrap">
             <div className="section-3__image">
               <div className="image__col">
-                <img src={feedback1} alt="feedback1.png" />
-                <img src={feedback2} alt="feedback2.png" />
+                <img
+                  src={feedback1}
+                  alt="Feedback của học sinh MGTA"
+                  loading="lazy"
+                />
+                <img
+                  src={feedback2}
+                  alt="Feedback của học sinh MGTA"
+                  loading="lazy"
+                />
               </div>
               <div className="image__col ic--1">
-                <img src={feedback3} alt="feedback3.png" />
-                <img src={feedback4} alt="feedback4.png" />
+                <img
+                  src={feedback3}
+                  alt="Feedback của học sinh MGTA"
+                  loading="lazy"
+                />
+                <img
+                  src={feedback4}
+                  alt="Feedback của học sinh MGTA"
+                  loading="lazy"
+                />
               </div>
             </div>
             <div className="section-3__content">

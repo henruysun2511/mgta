@@ -33,12 +33,12 @@ export function useStartExercise() {
       client.setQueryData(["attempt", user?.accountId, id], data.data),
   });
 }
-export function useAttempt(id: string, enabled: boolean) {
+export function useAttempt(id: string) {
   const user = useAuthStore((state) => state.user);
   return useQuery({
     queryKey: ["attempt", user?.accountId, id],
     queryFn: async () => (await service.startExercise(id)).data.data,
-    enabled: Boolean(user && enabled),
+    enabled: Boolean(user && id),
     staleTime: Infinity,
     retry: false,
     refetchOnMount: false,

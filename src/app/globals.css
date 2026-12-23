@@ -50,34 +50,6 @@ html:has([data-home]) {
   --shadow-paper-yellow: var(--shadow-yellow);
   --shadow-paper-ink: var(--shadow-ink);
 }
-.marketing-grid {
-  display: grid;
-  grid-template-columns: repeat(24, minmax(0, 1fr));
-}
-.marketing-grid-cell {
-  grid-column: span var(--span-xs, 24);
-  min-width: 0;
-}
-@media (min-width: 640px) {
-  .marketing-grid-cell {
-    grid-column: span var(--span-sm, 24);
-  }
-}
-@media (min-width: 768px) {
-  .marketing-grid-cell {
-    grid-column: span var(--span-md, 24);
-  }
-}
-@media (min-width: 1024px) {
-  .marketing-grid-cell {
-    grid-column: span var(--span-lg, 24);
-  }
-}
-@media (min-width: 1280px) {
-  .marketing-grid-cell {
-    grid-column: span var(--span-xl, 24);
-  }
-}
 .rich-content {
   overflow-wrap: anywhere;
   line-height: 1.8;

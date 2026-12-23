@@ -83,7 +83,35 @@ test("a result shows a rounded score, the paper and that it was late", async ({
   await page.goto(`/score/${id}`);
   await expect(page.getByText("3.33/10")).toBeVisible();
   await expect(page.getByText("Nộp muộn")).toBeVisible();
-  await expect(page.locator("main img[src*='gv.png']").first()).toBeVisible();
+  await expect(page.locator("main img[src*='gv.webp']").first()).toBeVisible();
+});
+test("a practice link loads the questions and the attempt together, with compressed papers", async ({
+  page,
+}) => {
+  await studentSession(page);
+  const paper = "https://res.cloudinary.com/demo/image/upload/v1/paper.jpg";
+  await page.route("https://res.cloudinary.com/**", (route) =>
+    route.fulfill({ path: "public/assets/images/gv.webp" }),
+  );
+  const started = page.waitForRequest((item) =>
+    item.url().includes("/exercise/start/"),
+  );
+  await page.route(`**/exercise/start/${id}`, async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    body.data.images = [paper];
+    await route.fulfill({ response, json: body });
+  });
+  // The questions only arrive once the attempt was requested, so waiting in turn would hang.
+  await page.route(`**/api/v1/exercise/${id}`, async (route) => {
+    await started;
+    await route.continue();
+  });
+  await page.goto(`/practice/${id}`);
+  await expect(page.getByAltText("Đề bài · Trang 1")).toHaveAttribute(
+    "src",
+    paper.replace("/v1/", "/f_auto,q_auto,c_limit,w_1600/v1/"),
+  );
 });
 test("timeout uses the latest answers and sends only one submission", async ({
   page,
@@ -187,5 +215,37 @@ test("profile upload accepts the backend string URL and saves a string image fie
   await page
     .getByRole("button", { name: "Lưu thông tin", exact: true })
     .click();
-  expect((await saved).postDataJSON().image).toBe("/assets/images/gv.png");
+  expect((await saved).postDataJSON().image).toBe("/assets/images/gv.webp");
+});
+for (const route of ["/aboutUs", "/feedback"]) {
+  test(`${route} fits every screen and only loads images when needed`, async ({
+    page,
+  }) => {
+    for (const width of [390, 800, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(route);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth,
+        ),
+      ).toBeLessThanOrEqual(0);
+    }
+    // The menu prefetches these pages, and React preloads every image that is not lazy.
+    expect(
+      await page
+        .locator("main img:not([loading=lazy])")
+        .evaluateAll((images) =>
+          images.map((image) => image.getAttribute("src")),
+        ),
+    ).toHaveLength(1);
+  });
+}
+test("the footer stays below the screen while a page loads", async ({
+  page,
+}) => {
+  await studentSession(page);
+  await page.route("**/api/v1/student/profile", () => {});
+  await page.goto("/profile");
+  await expect(page.getByText("Đang tải dữ liệu…")).toBeVisible();
+  await expect(page.locator("footer")).not.toBeInViewport();
 });

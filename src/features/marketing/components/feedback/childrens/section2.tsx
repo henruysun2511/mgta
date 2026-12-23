@@ -17,13 +17,41 @@ export default function Section2() {
             subtitle={"Lớp học Tiếng Anh ONLINE mất gốc cho học sinh cấp 2"}
           />
           <div className="section-2__image-list">
-            <img src={feedback10} alt="feedback10.png" />
-            <img src={feedback11} alt="feedback10.png" />
-            <img src={feedback12} alt="feedback10.png" />
-            <img src={feedback13} alt="feedback10.png" />
-            <img src={feedback14} alt="feedback10.png" />
-            <img src={feedback15} alt="feedback10.png" />
-            <img src={feedback16} alt="feedback10.png" />
+            <img
+              src={feedback10}
+              alt="Feedback của học sinh MGTA"
+              loading="lazy"
+            />
+            <img
+              src={feedback11}
+              alt="Feedback của học sinh MGTA"
+              loading="lazy"
+            />
+            <img
+              src={feedback12}
+              alt="Feedback của học sinh MGTA"
+              loading="lazy"
+            />
+            <img
+              src={feedback13}
+              alt="Feedback của học sinh MGTA"
+              loading="lazy"
+            />
+            <img
+              src={feedback14}
+              alt="Feedback của học sinh MGTA"
+              loading="lazy"
+            />
+            <img
+              src={feedback15}
+              alt="Feedback của học sinh MGTA"
+              loading="lazy"
+            />
+            <img
+              src={feedback16}
+              alt="Feedback của học sinh MGTA"
+              loading="lazy"
+            />
           </div>
         </Container2>
       </div>

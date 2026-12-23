@@ -21,9 +21,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { getAttemptDeadline } from "@/lib/date";
 import { errorMessage } from "@/lib/api-error";
+import { compressImage } from "@/lib/image-url";
 export function PracticeView({ id }: { id: string }) {
   const exercise = useExerciseDetail(id);
-  const attempt = useAttempt(id, Boolean(exercise.data));
+  const attempt = useAttempt(id);
   if (exercise.isPending || (exercise.data && attempt.isPending))
     return <LoadingState />;
   if (exercise.error || attempt.error)
@@ -221,9 +222,9 @@ function AttemptWorkspace({
           {attempt.images?.map((url, index) => (
             <img
               key={`${url}-${index}`}
-              src={url}
+              src={compressImage(url)}
               alt={`Đề bài · Trang ${index + 1}`}
-              className="w-full rounded-lg border"
+              className="aspect-[auto_210/297] w-full rounded-lg border"
             />
           ))}
         </div>

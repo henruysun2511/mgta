@@ -8,6 +8,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { compressImage } from "@/lib/image-url";
 export function ImageGallery({
   images,
   title,
@@ -26,7 +27,7 @@ export function ImageGallery({
         aria-label="Phóng to ảnh"
       >
         <img
-          src={images[selected]}
+          src={compressImage(images[selected])}
           alt={`${title} · ảnh ${selected + 1}`}
           className="max-h-[600px] w-full object-contain"
         />
@@ -61,7 +62,7 @@ export function ImageGallery({
             </DialogDescription>
           </DialogHeader>
           <img
-            src={images[selected]}
+            src={compressImage(images[selected])}
             alt={title}
             className="w-full object-contain"
           />

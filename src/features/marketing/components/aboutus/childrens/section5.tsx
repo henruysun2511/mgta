@@ -30,6 +30,7 @@ export default function Section5() {
               <img
                 src="https://i.pinimg.com/1200x/c7/0d/12/c70d12ec23b1b03e4d5d49c3cc368d8c.jpg"
                 alt=""
+                loading="lazy"
               />
             </div>
           </div>
