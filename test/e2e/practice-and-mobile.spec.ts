@@ -51,6 +51,39 @@ test("reload preserves the draft for the server attempt", async ({ page }) => {
     "Draft answer",
   );
 });
+test("answers are saved on the server and survive a new tab", async ({
+  page,
+}) => {
+  await studentSession(page);
+  await page.goto(`/practice/${id}`);
+  await expect(page.getByAltText("Đề bài · Trang 1")).toBeVisible();
+  const saved = page.waitForRequest(
+    (item) =>
+      item.method() === "PATCH" &&
+      item.url().includes("/exercise/draft/") &&
+      item.postData()!.includes("Server draft"),
+  );
+  await page.getByLabel("Câu 1", { exact: true }).fill("Server draft");
+  expect((await saved).postDataJSON().answers).toContainEqual({
+    index: 1,
+    answer: "Server draft",
+  });
+  await page.evaluate(() => sessionStorage.clear());
+  await page.addInitScript(() => sessionStorage.clear());
+  await page.reload();
+  await expect(page.getByLabel("Câu 1", { exact: true })).toHaveValue(
+    "Server draft",
+  );
+});
+test("a result shows a rounded score, the paper and that it was late", async ({
+  page,
+}) => {
+  await studentSession(page);
+  await page.goto(`/score/${id}`);
+  await expect(page.getByText("3.33/10")).toBeVisible();
+  await expect(page.getByText("Nộp muộn")).toBeVisible();
+  await expect(page.locator("main img[src*='gv.png']").first()).toBeVisible();
+});
 test("timeout uses the latest answers and sends only one submission", async ({
   page,
 }) => {

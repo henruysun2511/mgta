@@ -16,7 +16,7 @@ export interface Exercise extends Entity {
 }
 
 /** What students receive: the kind of each question, never its answer. */
-export interface ExercisePaper extends Omit<Exercise, "questions"> {
+export interface ExercisePaper extends Omit<Exercise, "questions" | "images"> {
   questions: { index: number; isMultipleChoice: boolean }[];
 }
 
@@ -26,5 +26,8 @@ export interface Attempt extends Entity {
   startTime: string;
   duration: number;
   totalQuestion: number;
-  expireAt: string;
+  /** The paper is only sent once the attempt has started. */
+  images: string[];
+  /** Last draft saved on the server. */
+  answers?: Question[];
 }

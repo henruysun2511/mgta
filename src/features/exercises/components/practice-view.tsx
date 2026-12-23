@@ -10,6 +10,7 @@ import {
   useExerciseDetail,
   useSubmitExercise,
 } from "../queries/use-exercise-query";
+import exerciseService from "../services/exercise.service";
 import { useConfirm } from "@/components/common/confirm-dialog";
 import {
   EmptyState,
@@ -56,11 +57,16 @@ function AttemptWorkspace({
   const accountId = useAuthStore((state) => state.user?.accountId);
   const key = `mgta:attempt:${accountId}:${exercise._id}:${attempt.startTime}`;
   const [answers, setAnswers] = useState<Record<string, string>>(() => {
-    if (typeof window === "undefined") return {};
+    const saved = Object.fromEntries(
+      (attempt.answers ?? []).map(({ index, answer }) => [index, answer]),
+    );
     try {
-      return draftSchema.parse(JSON.parse(sessionStorage.getItem(key) || "{}"));
+      return {
+        ...saved,
+        ...draftSchema.parse(JSON.parse(sessionStorage.getItem(key) || "{}")),
+      };
     } catch {
-      return {};
+      return saved;
     }
   });
   const answersRef = useRef(answers);
@@ -84,6 +90,44 @@ function AttemptWorkspace({
   useEffect(() => {
     sessionStorage.setItem(key, JSON.stringify(answers));
   }, [answers, key]);
+  const answerList = useCallback(
+    () =>
+      exercise.questions.map((question) => ({
+        index: question.index,
+        answer: answersRef.current[question.index] || "",
+      })),
+    [exercise.questions],
+  );
+  // The server grades the last saved draft if time runs out before a submission.
+  const savedAnswers = useRef<Record<string, string> | null>(answers);
+  useEffect(() => {
+    const save = () => {
+      const current = answersRef.current;
+      if (
+        locked.current ||
+        completed.current ||
+        savedAnswers.current === current ||
+        Date.now() > deadline + 60_000
+      )
+        return;
+      savedAnswers.current = current;
+      exerciseService
+        .saveDraft(exercise._id, { answers: answerList() })
+        .catch(() => {
+          savedAnswers.current = null;
+        });
+    };
+    const saveWhenHidden = () => {
+      if (document.visibilityState === "hidden") save();
+    };
+    const timer = window.setInterval(save, 5000);
+    document.addEventListener("visibilitychange", saveWhenHidden);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", saveWhenHidden);
+      save();
+    };
+  }, [answerList, deadline, exercise._id]);
   const submit = useCallback(
     async (reason: "manual" | "timeout") => {
       if (locked.current || completed.current) return;
@@ -103,12 +147,7 @@ function AttemptWorkspace({
       try {
         const response = await mutation.mutateAsync({
           id: exercise._id,
-          data: {
-            answers: exercise.questions.map((question) => ({
-              index: question.index,
-              answer: answersRef.current[question.index] || "",
-            })),
-          },
+          data: { answers: answerList() },
         });
         const resultId = response.data.data._id;
         if (!resultId) throw new Error("Máy chủ chưa trả kết quả");
@@ -124,7 +163,7 @@ function AttemptWorkspace({
         setPending(false);
       }
     },
-    [confirm, dialogs, exercise._id, exercise.questions, key, mutation, router],
+    [answerList, confirm, dialogs, exercise._id, key, mutation, router],
   );
   useEffect(() => {
     const timer = window.setInterval(
@@ -167,7 +206,7 @@ function AttemptWorkspace({
             if (
               await confirm(
                 "Thoát bài làm?",
-                "Đáp án nháp được giữ trong tab này.",
+                "Đáp án đã được lưu. Đồng hồ vẫn chạy, hết giờ hệ thống sẽ tự thu bài.",
                 dialogs.signal,
               )
             )
@@ -179,7 +218,7 @@ function AttemptWorkspace({
       </div>
       <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
         <div className="space-y-4">
-          {exercise.images?.map((url, index) => (
+          {attempt.images?.map((url, index) => (
             <img
               key={`${url}-${index}`}
               src={url}
@@ -205,7 +244,8 @@ function AttemptWorkspace({
           </Button>
           {remaining === 0 && (
             <p role="status" className="text-sm text-destructive">
-              Đã hết giờ. Bạn có thể nộp lại nếu lần gửi trước thất bại.
+              Đã hết giờ. Hệ thống tự thu bài với đáp án đã lưu, xem kết quả
+              trong hồ sơ của bạn.
             </p>
           )}
           {[

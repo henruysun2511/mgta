@@ -9,6 +9,7 @@ import { profileSchema } from "@/features/students/schemas/students.schema";
 import { passwordSchema } from "@/features/auth/schemas/auth.schema";
 import { EntityForm } from "@/components/common/entity-form";
 import { useOperation } from "@/features/shared/queries/use-resource-query";
+import { displayScore } from "@/lib/score";
 import { useMyResults } from "@/features/results/queries/use-result-query";
 import {
   ErrorState,
@@ -147,7 +148,12 @@ export function ProfileView() {
                     title: "Bài tập",
                     render: (row) => refLabel(row.exerciseId),
                   },
-                  { key: "score", title: "Điểm", render: (row) => row.score },
+                  {
+                    key: "score",
+                    title: "Điểm",
+                    render: (row) =>
+                      `${displayScore(row.score)}${row.isLate ? " · Nộp muộn" : ""}`,
+                  },
                   { key: "time", title: "Phút", render: (row) => row.duration },
                   {
                     key: "detail",

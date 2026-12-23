@@ -16,5 +16,7 @@ export interface Result extends Entity {
   correctCount: number;
   incorrectCount: number;
   endTime: string;
+  /** Handed in after the due date. */
+  isLate?: boolean;
   answers: AnswerResult[];
 }

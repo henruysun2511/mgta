@@ -1,5 +1,7 @@
 "use client";
-import type { Result } from "@/types/domain";
+import { refLabel, type Result } from "@/types/domain";
+import { ImageGallery } from "@/components/common/image-gallery";
+import { displayScore } from "@/lib/score";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useResult } from "../queries/use-result-query";
 import {
@@ -32,7 +34,7 @@ export function ResultSummary({ result }: { result: Result }) {
       <h1 className="text-2xl font-bold">Kết quả bài làm</h1>
       <div className="grid gap-4 sm:grid-cols-4">
         {[
-          ["Điểm", `${result.score}/10`],
+          ["Điểm", `${displayScore(result.score)}/10`],
           ["Đúng", result.correctCount],
           ["Sai", result.incorrectCount],
           ["Bỏ qua", skipped],
@@ -48,6 +50,13 @@ export function ResultSummary({ result }: { result: Result }) {
         ))}
       </div>
       <p>Thời gian hoàn thành: {result.duration} phút</p>
+      {result.isLate && <p className="text-destructive">Nộp muộn</p>}
+      {typeof result.exerciseId === "object" && (
+        <ImageGallery
+          images={result.exerciseId?.images ?? []}
+          title={refLabel(result.exerciseId)}
+        />
+      )}
       <div className="overflow-auto rounded-xl border">
         <table className="w-full text-left text-sm">
           <thead className="bg-muted">
