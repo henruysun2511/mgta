@@ -9,6 +9,7 @@ import sessions from "@/features/class-sessions/services/classSession.service";
 import exercises from "@/features/exercises/services/exercise.service";
 import skills from "@/features/skills/services/skill.service";
 import { loadEveryPage } from "@/lib/pagination";
+import { usePermissions } from "@/features/auth/queries/use-permissions";
 const loaders = {
   roles: async () =>
     (await roles.getRoles()).data.data.map((row) => ({
@@ -56,6 +57,20 @@ const loaders = {
       label: row.skillName,
     })),
 } satisfies Record<string, () => Promise<Option[]>>;
+const needs: Record<keyof typeof loaders, string[]> = {
+  roles: ["GET admin/role/roles"],
+  permissions: ["GET admin/permission/permissions"],
+  classes: ["GET admin/class/classes"],
+  students: ["GET admin/student/students"],
+  sessions: ["GET admin/class-session/class-sessions"],
+  exercises: ["GET admin/exercise/exercises"],
+  skills: [],
+};
 export function useLookup(kind: keyof typeof loaders) {
-  return useQuery({ queryKey: ["lookup", kind], queryFn: loaders[kind] });
+  const { can } = usePermissions();
+  return useQuery({
+    queryKey: ["lookup", kind],
+    queryFn: loaders[kind],
+    enabled: can(...needs[kind]),
+  });
 }

@@ -13,8 +13,10 @@ import {
 } from "@/components/common/states";
 import { errorMessage } from "@/lib/api-error";
 import { adminNavigation } from "@/config/navigation";
+import { usePermissions } from "@/features/auth/queries/use-permissions";
 import { AdminPageHeader } from "@/components/common/admin-page-header";
 export function OverviewView() {
+  const { can } = usePermissions();
   const query = useGetSetting();
   const save = useOperation((values: z.infer<typeof settingSchema>) =>
     service.updateSetting(values),
@@ -26,18 +28,23 @@ export function OverviewView() {
         description="Theo dõi nhanh và truy cập các khu vực quản trị MGTA."
       />
       <div className="grid gap-3 sm:grid-cols-3">
-        {adminNavigation.slice(1).map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="border-2 bg-card p-5 font-semibold shadow-paper-mint hover:bg-secondary"
-          >
-            {item.label} →
-          </Link>
-        ))}
+        {adminNavigation
+          .slice(1)
+          .filter((item) => can(...item.permissions))
+          .map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="border-2 bg-card p-5 font-semibold shadow-paper-mint hover:bg-secondary"
+            >
+              {item.label} →
+            </Link>
+          ))}
       </div>
-      <h2 className="text-xl font-bold">Cài đặt website</h2>
-      {query.isPending ? (
+      {can("PATCH admin/setting") && (
+        <h2 className="text-xl font-bold">Cài đặt website</h2>
+      )}
+      {!can("PATCH admin/setting") ? null : query.isPending ? (
         <LoadingState />
       ) : query.error ? (
         <ErrorState

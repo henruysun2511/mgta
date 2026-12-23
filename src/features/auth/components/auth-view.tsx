@@ -12,7 +12,7 @@ import {
 } from "@/features/auth/schemas/auth.schema";
 import { useLogin, useLogout } from "../queries/use-auth-query";
 import { useAuthStore } from "../store/useAuthStore";
-import { isAdminRole } from "@/config/roles";
+import { isManagerRole } from "@/config/roles";
 import { useOperation } from "@/features/shared/queries/use-resource-query";
 import { LoadingState } from "@/components/common/states";
 import auth from "../services/auth.service";
@@ -79,7 +79,7 @@ export function AuthView({ screen }: { screen: AuthScreen }) {
   useEffect(() => {
     if (session.hydrated && session.accessToken && screen !== "logout")
       router.replace(
-        isAdminRole(session.user?.roleId) ? "/admin/overview" : "/",
+        isManagerRole(session.user?.roleId) ? "/admin/overview" : "/",
       );
   }, [
     session.hydrated,

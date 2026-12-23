@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { getSessionUser } from "@/lib/session";
 import { getAttemptDeadline, inputDate, inputTime } from "@/lib/date";
-import { isAdminRole, ADMIN_ROLE_ID } from "@/config/roles";
+import {
+  isAdminRole,
+  isManagerRole,
+  permissionKey,
+  ADMIN_ROLE_ID,
+  STUDENT_ROLE_ID,
+} from "@/config/roles";
 import {
   exerciseSchema,
   profileSchema,
@@ -31,6 +37,20 @@ describe("typed foundations", () => {
     expect(isAdminRole(ADMIN_ROLE_ID)).toBe(true);
     expect(isAdminRole(undefined)).toBe(false);
     expect(isAdminRole("student")).toBe(false);
+  });
+  it("treats every other role as staff, who may enter the admin area", () => {
+    expect(isManagerRole(ADMIN_ROLE_ID)).toBe(true);
+    expect(isManagerRole("teacher")).toBe(true);
+    expect(isManagerRole(STUDENT_ROLE_ID)).toBe(false);
+    expect(isManagerRole(undefined)).toBe(false);
+  });
+  it("compares permissions whatever the backend calls the id", () => {
+    expect(
+      permissionKey("PATCH /api/v1/admin/account/change-status/:accountId"),
+    ).toBe("PATCH admin/account/change-status/:id");
+    expect(permissionKey("GET /api/v1/admin/class/classes")).toBe(
+      "GET admin/class/classes",
+    );
   });
   it("keeps duration in minutes and separates the exam deadline from TTL expiry", () => {
     expect(

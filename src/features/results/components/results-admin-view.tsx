@@ -23,6 +23,7 @@ export function ResultsAdminView() {
   const [selected, setSelected] = useState<string | null>(null);
   const definition: ResourceDefinition<Result, Record<string, never>> = {
     key: "results",
+    api: "admin/exercise/result",
     title: "Điểm số",
     description: "Theo dõi điểm số và kết quả luyện tập của học sinh.",
     schema: z.object({}),
@@ -82,7 +83,13 @@ export function ResultsAdminView() {
     <>
       <ResourceView
         definition={definition}
-        actions={[{ label: "Chi tiết", run: (row) => setSelected(row._id) }]}
+        actions={[
+          {
+            label: "Chi tiết",
+            needs: ["GET exercise/result/:id"],
+            run: (row) => setSelected(row._id),
+          },
+        ]}
       />
       <Dialog
         open={Boolean(selected)}

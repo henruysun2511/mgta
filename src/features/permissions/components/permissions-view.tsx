@@ -12,6 +12,7 @@ const definition: ResourceDefinition<
   z.infer<typeof permissionSchema>
 > = {
   key: "permissions",
+  api: "admin/permission",
   title: "Quyền truy cập",
   description: "Quản lý danh mục quyền truy cập API của hệ thống.",
   schema: permissionSchema,

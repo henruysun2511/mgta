@@ -15,7 +15,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { publicNavigation } from "@/config/navigation";
-import { isAdminRole } from "@/config/roles";
+import { isManagerRole } from "@/config/roles";
 import { mgtaContact } from "@/config/site-contact";
 import { useAuthStore } from "@/features/auth/store/useAuthStore";
 import { useLogout } from "@/features/auth/queries/use-auth-query";
@@ -39,7 +39,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
   const home = pathname === "/";
   const { hydrated, accessToken, user } = useAuthStore();
   const loggedIn = hydrated && Boolean(accessToken);
-  const admin = isAdminRole(user?.roleId);
+  const admin = isManagerRole(user?.roleId);
   const accountHref = admin ? "/admin/overview" : "/profile";
   const logout = useLogout();
   const { data: setting } = useGetSetting();

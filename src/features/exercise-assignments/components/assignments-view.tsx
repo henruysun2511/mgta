@@ -22,6 +22,7 @@ export function AssignmentsView({
     z.infer<typeof assignmentSchema>
   > = {
     key: `assignments-${classId}`,
+    api: "admin/exercise-class",
     title: "Bài tập được giao",
     description: "Quản lý bài tập và hạn nộp của lớp.",
     schema: assignmentSchema,
@@ -65,6 +66,7 @@ export function AssignmentsView({
       actions={[
         {
           label: "Xem đề",
+          needs: ["GET admin/exercise/:id"],
           href: (row) => `/admin/exerciseDetailMana/${idOf(row.exerciseId)}`,
         },
       ]}

@@ -13,6 +13,8 @@ import {
   ResourceView,
   type ResourceDefinition,
 } from "@/features/shared/components/resource-view";
+import { usePermissions } from "@/features/auth/queries/use-permissions";
+import { STUDENT_ROLE_ID } from "@/config/roles";
 import { useLookup } from "@/features/shared/queries/use-lookups";
 import { useOperation } from "@/features/shared/queries/use-resource-query";
 import { EntityForm } from "@/components/common/entity-form";
@@ -39,7 +41,12 @@ const editSchema = z.object({
   roleId: z.string().min(1),
 });
 export function AccountsView() {
+  const { can, admin } = usePermissions();
   const roles = useLookup("roles");
+  // Nhân viên chỉ quản lý được tài khoản học sinh
+  const roleOptions = admin
+    ? (roles.data ?? [])
+    : [{ value: STUDENT_ROLE_ID, label: "Học sinh" }];
   const classes = useLookup("classes");
   const [selection, setSelection] = useState<Selection | null>(null);
   const confirm = useConfirm();
@@ -50,6 +57,7 @@ export function AccountsView() {
         async (params) =>
           (await students.getStudents(params)).data.data.students,
       ),
+    enabled: can("GET admin/student/students"),
   });
   const detail = useQuery({
     queryKey: ["admin", "account-detail", selection?.row._id],
@@ -104,6 +112,7 @@ export function AccountsView() {
     z.infer<typeof accountSchema>
   > = {
     key: "accounts",
+    api: "admin/account",
     title: "Tài khoản",
     description:
       "Quản lý tài khoản học sinh, vai trò và trạng thái truy cập hệ thống.",
@@ -116,7 +125,7 @@ export function AccountsView() {
         name: "roleId",
         label: "Vai trò",
         kind: "select",
-        options: roles.data ?? [],
+        options: roleOptions,
         required: true,
       },
     ],
@@ -142,6 +151,7 @@ export function AccountsView() {
     initial: () => ({ username: "", email: "", password: "", roleId: "" }),
     create: service.createAccount,
     remove: service.deleteAccount,
+    locked: (row) => !admin && idOf(row.roleId) !== STUDENT_ROLE_ID,
     filters: [
       { name: "username", label: "Tên đăng nhập" },
       {
@@ -169,11 +179,24 @@ export function AccountsView() {
                 password: "Đổi mật khẩu",
                 class: "Phân/chuyển lớp",
               }[kind],
+              needs: {
+                detail: ["GET admin/account/account-detail/:id"],
+                edit: ["PATCH admin/account/:id"],
+                // Chỉ admin xem được danh sách vai trò
+                role: ["GET admin/role/roles"],
+                password: ["PATCH admin/account/change-password/:id"],
+                class: [
+                  "GET admin/student/students",
+                  "PATCH admin/student/:id",
+                  "PATCH admin/student/add-class/:id",
+                ],
+              }[kind],
               run: (row: Account) => setSelection({ kind, row }),
             }),
           ),
           {
             label: "Đổi trạng thái",
+            needs: ["PATCH admin/account/change-status/:id"],
             run: async (row) => {
               if (
                 await confirm(
@@ -235,7 +258,7 @@ export function AccountsView() {
                   name: "roleId",
                   label: "Vai trò",
                   kind: "select",
-                  options: roles.data ?? [],
+                  options: roleOptions,
                   required: true,
                 },
               ]}
@@ -330,7 +353,7 @@ export function AccountsView() {
                   name: "roleId",
                   label: "Vai trò",
                   kind: "select",
-                  options: roles.data ?? [],
+                  options: roleOptions,
                   required: true,
                 },
               ]}

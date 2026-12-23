@@ -10,7 +10,7 @@ import { useConfirm } from "@/components/common/confirm-dialog";
 import { displayDate } from "@/lib/date";
 import accounts from "@/features/accounts/services/account.service";
 import blogs from "@/features/blogs/services/blog.service";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PermissionTabs } from "@/features/shared/components/permission-tabs";
 import { AdminPageHeader } from "@/components/common/admin-page-header";
 const empty = z.object({});
 export function RecycleView() {
@@ -28,6 +28,7 @@ export function RecycleView() {
     Record<string, never>
   > = {
     key: "deleted-accounts",
+    api: "admin/account/delete",
     title: "Tài khoản đã xóa",
     description: "Tài khoản đã chuyển vào thùng rác.",
     schema: empty,
@@ -47,6 +48,7 @@ export function RecycleView() {
   };
   const blogDefinition: ResourceDefinition<Blog, Record<string, never>> = {
     key: "deleted-blogs",
+    api: "admin/blog/delete",
     title: "Bài viết đã xóa",
     description: "Bài viết đã chuyển vào thùng rác.",
     schema: empty,
@@ -70,42 +72,54 @@ export function RecycleView() {
         title="Thùng rác"
         description="Khôi phục hoặc xóa vĩnh viễn tài khoản và bài viết."
       />
-      <Tabs defaultValue="accounts">
-        <TabsList>
-          <TabsTrigger value="accounts">Tài khoản</TabsTrigger>
-          <TabsTrigger value="blogs">Bài viết</TabsTrigger>
-        </TabsList>
-        <TabsContent value="accounts">
-          <ResourceView
-            definition={accountDefinition}
-            headingLevel="h2"
-            actions={[
-              {
-                label: "Khôi phục",
-                run: async (row) => {
-                  if (await confirm(`Khôi phục ${row.username}?`))
-                    await restoreAccount.mutateAsync(row._id).catch(() => {});
-                },
-              },
-            ]}
-          />
-        </TabsContent>
-        <TabsContent value="blogs">
-          <ResourceView
-            definition={blogDefinition}
-            headingLevel="h2"
-            actions={[
-              {
-                label: "Khôi phục",
-                run: async (row) => {
-                  if (await confirm(`Khôi phục bài ${row.title}?`))
-                    await restoreBlog.mutateAsync(row._id).catch(() => {});
-                },
-              },
-            ]}
-          />
-        </TabsContent>
-      </Tabs>
+      <PermissionTabs
+        tabs={[
+          {
+            value: "accounts",
+            label: "Tài khoản",
+            needs: "GET admin/account/accounts-deleted",
+            content: (
+              <ResourceView
+                definition={accountDefinition}
+                headingLevel="h2"
+                actions={[
+                  {
+                    label: "Khôi phục",
+                    needs: ["PATCH admin/account/restore"],
+                    run: async (row) => {
+                      if (await confirm(`Khôi phục ${row.username}?`))
+                        await restoreAccount
+                          .mutateAsync(row._id)
+                          .catch(() => {});
+                    },
+                  },
+                ]}
+              />
+            ),
+          },
+          {
+            value: "blogs",
+            label: "Bài viết",
+            needs: "GET admin/blog/deletedBlogs",
+            content: (
+              <ResourceView
+                definition={blogDefinition}
+                headingLevel="h2"
+                actions={[
+                  {
+                    label: "Khôi phục",
+                    needs: ["PATCH admin/blog/restore"],
+                    run: async (row) => {
+                      if (await confirm(`Khôi phục bài ${row.title}?`))
+                        await restoreBlog.mutateAsync(row._id).catch(() => {});
+                    },
+                  },
+                ]}
+              />
+            ),
+          },
+        ]}
+      />
     </section>
   );
 }

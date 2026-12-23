@@ -9,7 +9,9 @@ import http from "@/lib/http";
 const prefix = "auth";
 
 const authService = {
-  getMe: () => http.get<{ username: string }>(`${prefix}/me`),
+  /** permissions chỉ có với nhân viên */
+  getMe: () =>
+    http.get<{ username: string; permissions?: string[] }>(`${prefix}/me`),
   login: (data: LoginInput) => http.post<LoginResult>(`${prefix}/login`, data),
   register: (data: RegisterInput) =>
     http.post<null>(`${prefix}/register`, data),
