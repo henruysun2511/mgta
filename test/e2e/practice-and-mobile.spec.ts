@@ -1,10 +1,10 @@
 import { test, expect, type Page } from "@playwright/test";
 const id = "507f1f77bcf86cd799439011";
-async function studentSession(page: Page) {
-  await page.addInitScript(() => {
+async function studentSession(page: Page, roleId = "68a29c2aedfc0eb3a39c37ac") {
+  await page.addInitScript((roleId) => {
     const user = {
       accountId: "507f1f77bcf86cd799439012",
-      roleId: "68a29c2aedfc0eb3a39c37ac",
+      roleId,
       username: "student",
     };
     localStorage.setItem(
@@ -17,8 +17,31 @@ async function studentSession(page: Page) {
         version: 0,
       }),
     );
-  });
+  }, roleId);
 }
+const adminSession = (page: Page) =>
+  studentSession(page, "68ada708a19888b3462e7a6f");
+test("recycle bin shows when an account was deleted", async ({ page }) => {
+  await adminSession(page);
+  await page.goto("/admin/recycleBin");
+  await expect(page.getByRole("cell", { name: "15/12/2026" })).toBeVisible();
+});
+test("score sorting uses the backend sort syntax", async ({ page }) => {
+  await adminSession(page);
+  await page.goto("/admin/scoreMana");
+  const request = page.waitForRequest((item) =>
+    item.url().includes("sort=-score"),
+  );
+  await page.getByLabel("Sắp xếp").selectOption({ label: "Điểm giảm dần" });
+  await request;
+});
+test("guests load the site settings", async ({ page }) => {
+  const response = page.waitForResponse((item) =>
+    item.url().endsWith("/api/v1/setting"),
+  );
+  await page.goto("/");
+  expect((await response).status()).toBe(200);
+});
 test("reload preserves the draft for the server attempt", async ({ page }) => {
   await studentSession(page);
   await page.goto(`/practice/${id}`);
@@ -43,16 +66,14 @@ test("timeout uses the latest answers and sends only one submission", async ({
     )
       count++;
   });
-  await page.clock.fastForward("31:00");
-  await expect(page.getByRole("alertdialog")).toContainText("Đã hết giờ");
   const request = page.waitForRequest(
     (item) =>
       item.method() === "POST" && item.url().includes("/exercise/submit/"),
   );
-  await page
-    .getByRole("alertdialog")
-    .getByRole("button", { name: "Xác nhận", exact: true })
-    .click();
+  // An unanswered confirmation must not block the automatic submission.
+  await page.getByRole("button", { name: "Nộp bài", exact: true }).click();
+  await expect(page.getByRole("alertdialog")).toBeVisible();
+  await page.clock.fastForward("31:00");
   expect((await request).postDataJSON()).toEqual({
     answers: [
       { index: 1, answer: "A" },
@@ -60,7 +81,15 @@ test("timeout uses the latest answers and sends only one submission", async ({
     ],
   });
   await expect(page).toHaveURL(`/score/${id}`);
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
   expect(count).toBe(1);
+});
+test("exercise page groups questions without knowing the answers", async ({
+  page,
+}) => {
+  await studentSession(page);
+  await page.goto(`/exerciseDetail/${id}`);
+  await expect(page.getByText("Trắc nghiệm: 1 · Điền đáp án: 1")).toBeVisible();
 });
 test("mobile navigation fits the viewport and opens", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -89,16 +118,14 @@ test("profile upload accepts the backend string URL and saves a string image fie
       response.request().method() === "POST" &&
       response.url().endsWith("/upload"),
   );
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "avatar.png",
-      mimeType: "image/png",
-      buffer: Buffer.from(
-        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6V3sAAAAASUVORK5CYII=",
-        "base64",
-      ),
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "avatar.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6V3sAAAAASUVORK5CYII=",
+      "base64",
+    ),
+  });
   await uploaded;
   await expect(
     page.getByRole("button", { name: "Chọn ảnh", exact: true }),

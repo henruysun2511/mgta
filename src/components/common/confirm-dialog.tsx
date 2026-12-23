@@ -22,28 +22,40 @@ interface Request {
   resolve: (confirmed: boolean) => void;
 }
 const Context = createContext<
-  (title: string, description?: string) => Promise<boolean>
+  (
+    title: string,
+    description?: string,
+    signal?: AbortSignal,
+  ) => Promise<boolean>
 >(async () => false);
 export const useConfirm = () => useContext(Context);
 export function ConfirmProvider({ children }: { children: ReactNode }) {
   const [request, setRequest] = useState<Request | null>(null);
   const active = useRef<Request | null>(null);
-  const confirm = useCallback(
-    (title: string, description?: string): Promise<boolean> => {
-      if (active.current) return Promise.resolve(false);
-      return new Promise((resolve) => {
-        active.current = { title, description, resolve };
-        setRequest(active.current);
-      });
-    },
-    [],
-  );
-  const finish = (accepted: boolean) => {
-    const current = active.current;
+  const finish = useCallback((accepted: boolean, target = active.current) => {
+    if (!target || target !== active.current) return;
     active.current = null;
     setRequest(null);
-    current?.resolve(accepted);
-  };
+    target.resolve(accepted);
+  }, []);
+  const confirm = useCallback(
+    (
+      title: string,
+      description?: string,
+      signal?: AbortSignal,
+    ): Promise<boolean> => {
+      if (active.current) return Promise.resolve(false);
+      return new Promise((resolve) => {
+        const next = { title, description, resolve };
+        active.current = next;
+        setRequest(next);
+        signal?.addEventListener("abort", () => finish(false, next), {
+          once: true,
+        });
+      });
+    },
+    [finish],
+  );
   return (
     <Context.Provider value={confirm}>
       {children}

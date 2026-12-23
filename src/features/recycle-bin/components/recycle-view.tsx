@@ -36,7 +36,7 @@ export function RecycleView() {
       {
         key: "date",
         title: "Ngày xóa",
-        render: (row) => displayDate(row.deletedBy?.deletedAt),
+        render: (row) => displayDate(row.deletedBy?.at(-1)?.deletedAt),
       },
     ],
     load: async (params) =>
@@ -54,7 +54,7 @@ export function RecycleView() {
       {
         key: "date",
         title: "Ngày xóa",
-        render: (row) => displayDate(row.deletedBy?.[0]?.deletedAt),
+        render: (row) => displayDate(row.deletedBy?.at(-1)?.deletedAt),
       },
     ],
     load: async (params) =>

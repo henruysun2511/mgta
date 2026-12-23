@@ -15,6 +15,11 @@ export interface Exercise extends Entity {
   totalQuestion: number;
 }
 
+/** What students receive: the kind of each question, never its answer. */
+export interface ExercisePaper extends Omit<Exercise, "questions"> {
+  questions: { index: number; isMultipleChoice: boolean }[];
+}
+
 export interface Attempt extends Entity {
   accountId: string;
   exerciseId: string;

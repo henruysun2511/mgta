@@ -46,13 +46,13 @@ export function ExerciseDetail({ id }: { id: string }) {
               Trắc nghiệm:{" "}
               {
                 exercise.questions.filter(
-                  (question) => question.answer.length === 1,
+                  (question) => question.isMultipleChoice,
                 ).length
               }{" "}
               · Điền đáp án:{" "}
               {
                 exercise.questions.filter(
-                  (question) => question.answer.length > 1,
+                  (question) => !question.isMultipleChoice,
                 ).length
               }
             </p>
