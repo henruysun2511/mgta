@@ -3,7 +3,7 @@ import type { SettingInput } from "@/types/inputs";
 import http from "@/lib/http";
 
 const settingService = {
-  getSetting: () => http.get<Setting>("admin/setting"),
+  getSetting: () => http.get<Setting>("setting"),
   updateSetting: (data: SettingInput) =>
     http.patch<Setting>("admin/setting", data),
 };

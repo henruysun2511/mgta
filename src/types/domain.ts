@@ -9,6 +9,7 @@ export type { Skill } from "@/features/skills/types/skills.types";
 export type {
   Question,
   Exercise,
+  ExercisePaper,
   Attempt,
 } from "@/features/exercises/types/exercises.types";
 export type {

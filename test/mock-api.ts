@@ -26,7 +26,7 @@ const account = {
   email: "student@example.test",
   roleId: role,
   status: "active",
-  deletedBy: { deletedAt: "2026-12-15T00:00:00Z" },
+  deletedBy: [{ deletedAt: "2026-12-15T00:00:00Z" }],
 };
 const student = {
   _id: "507f1f77bcf86cd799439016",
@@ -246,7 +246,7 @@ const server = createServer(async (req, res) => {
         permissions: page(collections.permission),
       },
       "admin/role/roles": collections.role,
-      "admin/setting": setting,
+      setting,
       "student/profile": student,
       "student/class": { classId: classroom },
       "notification/notifications": {
@@ -300,7 +300,14 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (/^exercise\//.test(path)) {
-      send(exercise);
+      // The real API never reveals answers to students.
+      send({
+        ...exercise,
+        questions: exercise.questions.map(({ index, answer }) => ({
+          index,
+          isMultipleChoice: answer.length === 1,
+        })),
+      });
       return;
     }
     if (/^admin\/exercise\//.test(path)) {

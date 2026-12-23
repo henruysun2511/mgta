@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { toast } from "sonner";
-import type { Attempt, Exercise } from "@/types/domain";
+import type { Attempt, ExercisePaper } from "@/types/domain";
 import { useAuthStore } from "@/features/auth/store/useAuthStore";
 import {
   useAttempt,
@@ -50,7 +50,7 @@ function AttemptWorkspace({
   exercise,
   attempt,
 }: {
-  exercise: Exercise;
+  exercise: ExercisePaper;
   attempt: Attempt;
 }) {
   const accountId = useAuthStore((state) => state.user?.accountId);
@@ -67,6 +67,8 @@ function AttemptWorkspace({
   const locked = useRef(false);
   const completed = useRef(false);
   const timeoutHandled = useRef(false);
+  // Closes any open confirmation when time runs out.
+  const [dialogs] = useState(() => new AbortController());
   const [selected, setSelected] = useState<number>(
     exercise.questions[0]?.index ?? 1,
   );
@@ -85,18 +87,20 @@ function AttemptWorkspace({
   const submit = useCallback(
     async (reason: "manual" | "timeout") => {
       if (locked.current || completed.current) return;
+      // The server only accepts late answers for 60 seconds, so a timeout never waits for a click.
+      if (
+        reason === "manual" &&
+        !(await confirm(
+          "Xác nhận nộp bài?",
+          "Đáp án hiện tại sẽ được gửi để chấm điểm.",
+          dialogs.signal,
+        ))
+      )
+        return;
+      if (locked.current || completed.current) return;
       locked.current = true;
       setPending(true);
       try {
-        if (
-          !(await confirm(
-            reason === "timeout" || Date.now() >= deadline
-              ? "Đã hết giờ. Xác nhận nộp bài?"
-              : "Xác nhận nộp bài?",
-            "Đáp án hiện tại sẽ được gửi để chấm điểm.",
-          ))
-        )
-          return;
         const response = await mutation.mutateAsync({
           id: exercise._id,
           data: {
@@ -120,15 +124,7 @@ function AttemptWorkspace({
         setPending(false);
       }
     },
-    [
-      confirm,
-      deadline,
-      exercise._id,
-      exercise.questions,
-      key,
-      mutation,
-      router,
-    ],
+    [confirm, dialogs, exercise._id, exercise.questions, key, mutation, router],
   );
   useEffect(() => {
     const timer = window.setInterval(
@@ -141,9 +137,10 @@ function AttemptWorkspace({
   useEffect(() => {
     if (remaining === 0 && !timeoutHandled.current) {
       timeoutHandled.current = true;
+      dialogs.abort();
       void submit("timeout");
     }
-  }, [remaining, submit]);
+  }, [remaining, submit, dialogs]);
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
       if (!completed.current) {
@@ -171,6 +168,7 @@ function AttemptWorkspace({
               await confirm(
                 "Thoát bài làm?",
                 "Đáp án nháp được giữ trong tab này.",
+                dialogs.signal,
               )
             )
               router.push(`/exerciseDetail/${exercise._id}`);
@@ -214,20 +212,20 @@ function AttemptWorkspace({
             [
               "Trắc nghiệm",
               exercise.questions.filter(
-                (question) => question.answer.length === 1,
+                (question) => question.isMultipleChoice,
               ),
             ],
             [
               "Điền đáp án",
               exercise.questions.filter(
-                (question) => question.answer.length > 1,
+                (question) => !question.isMultipleChoice,
               ),
             ],
           ].map(([title, questions]) => (
             <div key={String(title)}>
               <h2 className="mb-3 font-bold">{String(title)}</h2>
               <div className="flex flex-wrap gap-2">
-                {(questions as Exercise["questions"]).map((question) => (
+                {(questions as ExercisePaper["questions"]).map((question) => (
                   <Button
                     key={question.index}
                     variant={

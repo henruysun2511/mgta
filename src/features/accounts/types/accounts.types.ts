@@ -5,5 +5,5 @@ export interface Account extends Entity {
   email?: string;
   roleId: Ref<Role>;
   status: "active" | "inactive";
-  deletedBy?: { deletedAt: string; userId: string };
+  deletedBy?: { deletedAt: string; userId: string }[];
 }

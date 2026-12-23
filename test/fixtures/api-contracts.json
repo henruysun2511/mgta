@@ -1155,7 +1155,7 @@
     "admin": false,
     "expected": {
       "method": "get",
-      "args": ["admin/setting"]
+      "args": ["setting"]
     }
   },
   {

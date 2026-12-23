@@ -1,6 +1,7 @@
 import type {
   Page,
   Exercise,
+  ExercisePaper,
   Attempt,
   Result,
   DeleteResult,
@@ -33,7 +34,7 @@ const exerciseService = {
 
   // Client
   getExerciseDetailClient: (id: string) =>
-    http.get<Exercise>(`${clientPrefix}/${id}`),
+    http.get<ExercisePaper>(`${clientPrefix}/${id}`),
   getResultsClient: (params: ListParams = {}) =>
     http.get<{ results: Page<Result> }>(`${clientPrefix}/results`, { params }),
   getResultDetailClient: (id: string) =>
