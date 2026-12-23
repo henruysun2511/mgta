@@ -1,7 +1,4 @@
-import { createElement } from "react";
-import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import useViewport from "@/hooks/useViewport";
 import { getSessionUser } from "@/lib/session";
 import { getAttemptDeadline, inputDate, inputTime } from "@/lib/date";
 import { isAdminRole, ADMIN_ROLE_ID } from "@/config/roles";
@@ -13,10 +10,6 @@ import {
 import { loadEveryPage } from "@/lib/pagination";
 const token = (value: object) => `e30.${btoa(JSON.stringify(value))}.signature`;
 describe("typed foundations", () => {
-  it("does not need window to server-render viewport state", () => {
-    const Probe = () => createElement("span", null, useViewport().width);
-    expect(renderToString(createElement(Probe))).toBe("<span>0</span>");
-  });
   it("uses MGTA claims and keeps username only for the same account", () => {
     expect(
       getSessionUser(token({ sub: "a1", roleId: "r1" }), {

@@ -52,7 +52,9 @@ export function CurriculumView() {
           )}
         </div>
         <img
-          src="/assets/images/curriculumnBanner.png"
+          src="/assets/images/curriculumnBanner.webp"
+          width={577}
+          height={433}
           alt="Chương trình học MGTA"
           className="max-h-64 w-full object-contain"
         />

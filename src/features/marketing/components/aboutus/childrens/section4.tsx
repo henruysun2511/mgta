@@ -10,7 +10,8 @@ export default function Section4() {
           <div className="section-4__image">
             <img
               src="https://i.pinimg.com/736x/0c/60/5f/0c605f5725146674637fe3342783ecf4.jpg"
-              alt="Kids learning English"
+              alt=""
+              loading="lazy"
             />
           </div>
           <div className="section-4__content">

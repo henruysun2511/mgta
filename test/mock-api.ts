@@ -38,7 +38,7 @@ const student = {
   parentName: "Phụ huynh A",
   parentPhone: "0901234567",
   parentEmail: "parent@example.test",
-  image: "/assets/images/gv.png",
+  image: "/assets/images/gv.webp",
   accountId: account,
   classId: classroom,
 };
@@ -49,7 +49,7 @@ const exercise = {
   skillId: [skill],
   duration: 30,
   totalQuestion: 2,
-  images: ["/assets/images/gv.png"],
+  images: ["/assets/images/gv.webp"],
   questions: [
     { index: 1, answer: "A" },
     { index: 2, answer: "hello" },
@@ -78,7 +78,7 @@ const blog = {
   _id: id,
   title: "Phương pháp học tiếng Anh",
   publishedAt: "2026-12-15",
-  images: ["/assets/images/gv.png"],
+  images: ["/assets/images/gv.webp"],
   content:
     "<h2>Học mỗi ngày</h2><p>Nội dung được render từ máy chủ.</p><h4>Reading</h4>",
   deletedBy: [{ deletedAt: "2026-12-15" }],
@@ -214,8 +214,8 @@ const server = createServer(async (req, res) => {
   if (path === "upload" || path === "upload/uploads") {
     send(
       path.endsWith("uploads")
-        ? { urls: ["/assets/images/gv.png"] }
-        : "/assets/images/gv.png",
+        ? { urls: ["/assets/images/gv.webp"] }
+        : "/assets/images/gv.webp",
       path.endsWith("uploads") ? 201 : 200,
     );
     return;

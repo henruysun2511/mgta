@@ -176,7 +176,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main>{children}</main>
+      <main className={styles.main}>{children}</main>
       <SiteFooter
         phone={setting?.phone || mgtaContact.phone}
         email={setting?.email || mgtaContact.email}

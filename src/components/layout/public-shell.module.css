@@ -159,6 +159,11 @@
   background: var(--secondary);
 }
 
+/* Chân trang luôn nằm dưới màn hình lúc đang tải, không bị đẩy đi khi có dữ liệu */
+.main {
+  min-height: 100dvh;
+}
+
 .footer {
   padding-block: 28px 34px;
   border-top: var(--border-width) solid var(--border);
