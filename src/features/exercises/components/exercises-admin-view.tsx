@@ -10,6 +10,7 @@ import {
 import { usePermissions } from "@/features/auth/queries/use-permissions";
 import { useLookup } from "@/features/shared/queries/use-lookups";
 import { EntityForm } from "@/components/common/entity-form";
+import { letters } from "@/components/common/question-fields";
 import { useOperation } from "@/features/shared/queries/use-resource-query";
 import { useExerciseAdminDetail } from "../queries/use-exercise-query";
 import {
@@ -104,7 +105,9 @@ export function useExerciseDefinition(): ResourceDefinition<
       duration: row?.duration ?? 30,
       totalQuestion: row?.totalQuestion ?? 1,
       images: row?.images ?? [],
-      questions: row?.questions ?? [{ index: 1, answer: "" }],
+      questions: row?.questions ?? [
+        { index: 1, answer: "", options: letters(4) },
+      ],
     }),
     create: service.createExercise,
     update: service.updateExercise,

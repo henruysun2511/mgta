@@ -45,14 +45,13 @@ export function ExerciseDetail({ id }: { id: string }) {
             <p>
               Trắc nghiệm:{" "}
               {
-                exercise.questions.filter(
-                  (question) => question.isMultipleChoice,
-                ).length
+                exercise.questions.filter((question) => question.options.length)
+                  .length
               }{" "}
               · Điền đáp án:{" "}
               {
                 exercise.questions.filter(
-                  (question) => !question.isMultipleChoice,
+                  (question) => !question.options.length,
                 ).length
               }
             </p>

@@ -10,7 +10,11 @@ export const exerciseSchema = z
     totalQuestion: z.number().int().positive(),
     questions: z
       .array(
-        z.object({ index: z.number().int().nonnegative(), answer: required }),
+        z.object({
+          index: z.number().int().nonnegative(),
+          answer: z.string().trim(),
+          options: z.array(z.string()),
+        }),
       )
       .min(1),
   })
@@ -29,5 +33,15 @@ export const exerciseSchema = z
         code: "custom",
         path: ["questions"],
         message: "Số câu hỏi bị trùng",
+      });
+    // Reported on the whole list: the form shows one message under it.
+    const unanswered = value.questions.filter(({ answer, options }) =>
+      options.length ? !options.includes(answer) : !answer,
+    );
+    if (unanswered.length)
+      context.addIssue({
+        code: "custom",
+        path: ["questions"],
+        message: `Chưa có đáp án cho câu ${unanswered.map(({ index }) => index).join(", ")}`,
       });
   });

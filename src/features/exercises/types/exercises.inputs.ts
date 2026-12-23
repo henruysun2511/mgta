@@ -1,10 +1,13 @@
-import type { Question } from "@/features/exercises/types/exercises.types";
+import type {
+  ExerciseQuestion,
+  Question,
+} from "@/features/exercises/types/exercises.types";
 export interface ExerciseInput {
   title: string;
   unit: number;
   skillId: string[];
   images: string[];
-  questions: Question[];
+  questions: ExerciseQuestion[];
   duration: number;
   totalQuestion: number;
 }
