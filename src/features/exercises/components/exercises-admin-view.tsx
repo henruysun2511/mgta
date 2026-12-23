@@ -16,6 +16,7 @@ import {
   ErrorState,
   LoadingState,
 } from "@/components/common/states";
+import { AdminPageHeader } from "@/components/common/admin-page-header";
 import { errorMessage } from "@/lib/api-error";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import service from "../services/exercise.service";
@@ -27,6 +28,7 @@ export function useExerciseDefinition(): ResourceDefinition<
   return {
     key: "exercises",
     title: "Bài tập",
+    description: "Tạo và quản lý bài tập, câu hỏi, đáp án và kỹ năng.",
     schema: exerciseSchema,
     fields: [
       { name: "title", label: "Tên bài tập", required: true },
@@ -151,7 +153,11 @@ export function ExerciseAdminDetail({ id }: { id: string }) {
       <Link href="/admin/exerciseMana" className="text-primary underline">
         ← Danh sách bài tập
       </Link>
-      <h1 className="text-2xl font-bold">{query.data.title}</h1>
+      <AdminPageHeader
+        title={query.data.title}
+        description="Cập nhật thông tin, câu hỏi, hình ảnh và đáp án của bài tập."
+        eyebrow="QUẢN TRỊ · BÀI TẬP"
+      />
       <Tabs defaultValue="edit">
         <TabsList>
           <TabsTrigger value="edit">Thông tin, câu hỏi và ảnh</TabsTrigger>

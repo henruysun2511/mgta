@@ -11,6 +11,7 @@ import { displayDate } from "@/lib/date";
 import accounts from "@/features/accounts/services/account.service";
 import blogs from "@/features/blogs/services/blog.service";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AdminPageHeader } from "@/components/common/admin-page-header";
 const empty = z.object({});
 export function RecycleView() {
   const confirm = useConfirm();
@@ -28,6 +29,7 @@ export function RecycleView() {
   > = {
     key: "deleted-accounts",
     title: "Tài khoản đã xóa",
+    description: "Tài khoản đã chuyển vào thùng rác.",
     schema: empty,
     fields: [],
     initial: () => ({}),
@@ -46,6 +48,7 @@ export function RecycleView() {
   const blogDefinition: ResourceDefinition<Blog, Record<string, never>> = {
     key: "deleted-blogs",
     title: "Bài viết đã xóa",
+    description: "Bài viết đã chuyển vào thùng rác.",
     schema: empty,
     fields: [],
     initial: () => ({}),
@@ -63,10 +66,10 @@ export function RecycleView() {
   };
   return (
     <section className="space-y-5">
-      <h1 className="text-2xl font-bold">Thùng rác</h1>
-      <p className="text-sm text-muted-foreground">
-        Xóa tại đây là xóa vĩnh viễn. Hãy kiểm tra kỹ trước khi xác nhận.
-      </p>
+      <AdminPageHeader
+        title="Thùng rác"
+        description="Khôi phục hoặc xóa vĩnh viễn tài khoản và bài viết."
+      />
       <Tabs defaultValue="accounts">
         <TabsList>
           <TabsTrigger value="accounts">Tài khoản</TabsTrigger>
@@ -75,6 +78,7 @@ export function RecycleView() {
         <TabsContent value="accounts">
           <ResourceView
             definition={accountDefinition}
+            headingLevel="h2"
             actions={[
               {
                 label: "Khôi phục",
@@ -89,6 +93,7 @@ export function RecycleView() {
         <TabsContent value="blogs">
           <ResourceView
             definition={blogDefinition}
+            headingLevel="h2"
             actions={[
               {
                 label: "Khôi phục",

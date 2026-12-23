@@ -105,6 +105,8 @@ export function AccountsView() {
   > = {
     key: "accounts",
     title: "Tài khoản",
+    description:
+      "Quản lý tài khoản học sinh, vai trò và trạng thái truy cập hệ thống.",
     schema: accountSchema,
     fields: [
       { name: "username", label: "Tên đăng nhập", required: true },
@@ -193,7 +195,7 @@ export function AccountsView() {
           if (!open) setSelection(null);
         }}
       >
-        <DialogContent className="max-h-[90dvh] overflow-auto">
+        <DialogContent className="admin-dialog max-h-[90dvh] overflow-auto">
           <DialogHeader>
             <DialogTitle>{selection?.row.username}</DialogTitle>
             <DialogDescription>Cập nhật thông tin tài khoản.</DialogDescription>
@@ -202,7 +204,10 @@ export function AccountsView() {
             (detail.isPending ? (
               <LoadingState />
             ) : detail.error ? (
-              <ErrorState message={errorMessage(detail.error)} />
+              <ErrorState
+                message={errorMessage(detail.error)}
+                retry={() => void detail.refetch()}
+              />
             ) : (
               <dl className="grid grid-cols-2 gap-3">
                 <dt>Tên đăng nhập</dt>

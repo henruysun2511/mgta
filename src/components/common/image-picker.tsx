@@ -54,6 +54,7 @@ export function ImagePicker({
         type="button"
         variant="outline"
         disabled={disabled || uploading}
+        loading={uploading}
         onClick={() => input.current?.click()}
       >
         <Upload className="size-4" />

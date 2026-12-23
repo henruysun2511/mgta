@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { SelectDropdown } from "@/components/ui/select";
 import { ImagePicker } from "./image-picker";
 import { PasswordInput } from "./password-input";
 import type { Question } from "@/types/domain";
@@ -99,19 +100,19 @@ export function EntityForm<T extends FieldValues>({
               return (
                 <>
                   {item.kind === "select" ? (
-                    <select
+                    <SelectDropdown
                       {...shared}
-                      className="w-full rounded-md border bg-background px-3 py-2"
                       value={String(field.value ?? "")}
-                      onChange={field.onChange}
-                    >
-                      <option value="">Chọn {item.label.toLowerCase()}</option>
-                      {item.options?.map((option) => (
-                        <option key={option.value} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
+                      onValueChange={field.onChange}
+                      onBlur={field.onBlur}
+                      options={[
+                        {
+                          value: "",
+                          label: `Chọn ${item.label.toLowerCase()}`,
+                        },
+                        ...(item.options ?? []),
+                      ]}
+                    />
                   ) : item.kind === "multi" ? (
                     <div className="max-h-60 overflow-auto rounded-lg border p-3">
                       {item.options?.map((option) => {
@@ -221,7 +222,7 @@ export function EntityForm<T extends FieldValues>({
           />
         </div>
       ))}
-      <Button type="submit" disabled={pending || form.formState.isSubmitting}>
+      <Button type="submit" loading={pending || form.formState.isSubmitting}>
         {pending || form.formState.isSubmitting ? "Đang lưu…" : submitLabel}
       </Button>
     </form>

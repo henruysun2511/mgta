@@ -9,7 +9,13 @@ import {
 import { useLookup } from "@/features/shared/queries/use-lookups";
 import { displayDate, inputDate } from "@/lib/date";
 import service from "../services/exerciseClass.service";
-export function AssignmentsView({ classId }: { classId: string }) {
+export function AssignmentsView({
+  classId,
+  headingLevel,
+}: {
+  classId: string;
+  headingLevel?: "h1" | "h2";
+}) {
   const exercises = useLookup("exercises");
   const definition: ResourceDefinition<
     Assignment,
@@ -17,6 +23,7 @@ export function AssignmentsView({ classId }: { classId: string }) {
   > = {
     key: `assignments-${classId}`,
     title: "Bài tập được giao",
+    description: "Quản lý bài tập và hạn nộp của lớp.",
     schema: assignmentSchema,
     fields: [
       {
@@ -54,6 +61,7 @@ export function AssignmentsView({ classId }: { classId: string }) {
   return (
     <ResourceView
       definition={definition}
+      headingLevel={headingLevel}
       actions={[
         {
           label: "Xem đề",

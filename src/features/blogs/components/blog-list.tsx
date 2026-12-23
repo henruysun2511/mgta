@@ -4,6 +4,7 @@ import type { ListParams, Page, Blog } from "@/types/domain";
 import { displayDate } from "@/lib/date";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SelectDropdown } from "@/components/ui/select";
 import { EmptyState, ErrorState } from "@/components/common/states";
 export async function BlogList({ params }: { params: ListParams }) {
   const page = Math.max(1, Number(params.page) || 1);
@@ -49,17 +50,18 @@ export async function BlogList({ params }: { params: ListParams }) {
           defaultValue={String(params.publishedAt ?? "")}
           className="w-auto"
         />
-        <select
+        <SelectDropdown
           name="sort"
           aria-label="Sắp xếp"
-          className="rounded-md border px-3"
+          className="!w-40"
           defaultValue={String(params.sort ?? "-publishedAt")}
-        >
-          <option value="-publishedAt">Mới nhất</option>
-          <option value="publishedAt">Cũ nhất</option>
-          <option value="title">Tên A–Z</option>
-          <option value="-title">Tên Z–A</option>
-        </select>
+          options={[
+            { value: "-publishedAt", label: "Mới nhất" },
+            { value: "publishedAt", label: "Cũ nhất" },
+            { value: "title", label: "Tên A–Z" },
+            { value: "-title", label: "Tên Z–A" },
+          ]}
+        />
         <Button type="submit">Tìm kiếm</Button>
         <Button asChild variant="outline">
           <Link href="/blog">Đặt lại</Link>
@@ -91,7 +93,7 @@ export async function BlogList({ params }: { params: ListParams }) {
           ))}
         </div>
       ) : (
-        <EmptyState message="Không tìm thấy bài viết" />
+        <EmptyState message="Không tìm thấy bài viết" variant="search" framed />
       )}
       <div className="flex justify-center gap-4">
         {page > 1 && (

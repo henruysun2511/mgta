@@ -12,6 +12,7 @@ import service from "../services/classSession.service";
 const definition: ResourceDefinition<Session, z.infer<typeof sessionSchema>> = {
   key: "sessions",
   title: "Ca học",
+  description: "Thiết lập các khung giờ học dùng để lên lịch cho lớp.",
   schema: sessionSchema,
   fields: [
     { name: "classSessionName", label: "Tên ca", required: true },

@@ -1,5 +1,7 @@
 "use client";
 import { ErrorState } from "@/components/common/states";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 export default function ErrorPage({
   reset,
 }: {
@@ -11,6 +13,12 @@ export default function ErrorPage({
       <ErrorState
         message="Không thể tải trang. Vui lòng thử lại."
         retry={reset}
+        framed
+        action={
+          <Button variant="outline" asChild>
+            <Link href="/">Về trang chủ</Link>
+          </Button>
+        }
       />
     </main>
   );

@@ -14,8 +14,10 @@ import {
   AlertDialogTitle,
   AlertDialogDescription,
   AlertDialogFooter,
+  AlertDialogAction,
+  AlertDialogCancel,
 } from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
+import styles from "./confirm-dialog.module.css";
 interface Request {
   title: string;
   description?: string;
@@ -65,18 +67,33 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
           if (!open) finish(false);
         }}
       >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{request?.title}</AlertDialogTitle>
-            <AlertDialogDescription>
+        <AlertDialogContent
+          className={styles.content}
+          overlayClassName={styles.overlay}
+        >
+          <AlertDialogHeader className={styles.header}>
+            <AlertDialogTitle className={styles.title}>
+              {request?.title}
+            </AlertDialogTitle>
+            <AlertDialogDescription className={styles.description}>
               {request?.description || "Vui lòng xác nhận trước khi tiếp tục."}
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
-            <Button variant="outline" onClick={() => finish(false)}>
+          <AlertDialogFooter className={styles.footer}>
+            <AlertDialogCancel
+              className={styles.cancel}
+              variant="secondary"
+              onClick={() => finish(false)}
+            >
               Hủy
-            </Button>
-            <Button onClick={() => finish(true)}>Xác nhận</Button>
+            </AlertDialogCancel>
+            <AlertDialogAction
+              className={styles.confirm}
+              variant="destructive"
+              onClick={() => finish(true)}
+            >
+              Xác nhận
+            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

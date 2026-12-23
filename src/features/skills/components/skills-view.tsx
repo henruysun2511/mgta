@@ -11,6 +11,7 @@ import service from "../services/skill.service";
 const definition: ResourceDefinition<Skill, z.infer<typeof skillSchema>> = {
   key: "skills",
   title: "Kỹ năng",
+  description: "Quản lý các kỹ năng được sử dụng trong bài tập.",
   schema: skillSchema,
   fields: [{ name: "skillName", label: "Tên kỹ năng", required: true }],
   columns: [{ key: "name", title: "Kỹ năng", render: (row) => row.skillName }],

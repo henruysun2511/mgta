@@ -13,6 +13,7 @@ const definition: ResourceDefinition<
 > = {
   key: "permissions",
   title: "Quyền truy cập",
+  description: "Quản lý danh mục quyền truy cập API của hệ thống.",
   schema: permissionSchema,
   fields: [
     { name: "name", label: "Tên quyền", required: true },
@@ -51,5 +52,5 @@ const definition: ResourceDefinition<
   ],
 };
 export function PermissionsView() {
-  return <ResourceView definition={definition} />;
+  return <ResourceView definition={definition} hideTitle />;
 }

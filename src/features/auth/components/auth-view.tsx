@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 import { EntityForm, type Field } from "@/components/common/entity-form";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AuthFrame } from "./auth-frame";
+import styles from "./auth.module.css";
 import {
   loginSchema,
   registerSchema,
@@ -95,155 +96,167 @@ export function AuthView({ screen }: { screen: AuthScreen }) {
     otp: "Xác nhận OTP",
     resetPassword: "Đặt lại mật khẩu",
   };
+  const descriptions = {
+    login: "Đăng nhập để tiếp tục học tập và theo dõi tiến bộ cùng MGTA.",
+    register: "Điền thông tin học sinh và phụ huynh để đăng ký học cùng MGTA.",
+    forgotPassword:
+      "Nhập email tài khoản để nhận mã xác nhận đặt lại mật khẩu.",
+    otp: "Nhập email và mã OTP đã được gửi tới hộp thư của bạn.",
+    resetPassword: "Tạo mật khẩu mới để tiếp tục sử dụng tài khoản MGTA.",
+  };
   return (
-    <div className="mx-auto max-w-xl px-5 py-12">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-2xl">{titles[screen]}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {screen === "login" && (
-            <EntityForm
-              schema={loginSchema}
-              fields={fields}
-              initial={{ username: "", password: "" }}
-              pending={login.isPending}
-              submitLabel="Đăng nhập"
-              onSubmit={async (values) => {
-                await login.mutateAsync(values).catch(() => {});
-              }}
-            />
-          )}
-          {screen === "register" && (
-            <EntityForm
-              schema={registerSchema}
-              fields={registerFields}
-              initial={{
-                username: "",
-                password: "",
-                confirmPassword: "",
-                email: "",
-                name: "",
-                school: "",
-                class: "",
-                phone: "",
-                address: "",
-                previousEnglishScore: 0,
-                parentName: "",
-                parentPhone: "",
-                parentEmail: "",
-              }}
-              pending={registration.isPending}
-              submitLabel="Đăng ký"
-              onSubmit={async (values) => {
-                try {
-                  const {
-                    username,
-                    password,
-                    email: accountEmail,
-                    ...student
-                  } = values;
-                  await registration.mutateAsync({
-                    account: { username, password, email: accountEmail },
-                    student: {
-                      name: student.name,
-                      school: student.school,
-                      class: student.class,
-                      address: student.address,
-                      previousEnglishScore: student.previousEnglishScore,
-                      parentName: student.parentName,
-                      parentPhone: student.parentPhone,
-                      phone: student.phone || undefined,
-                      parentEmail: student.parentEmail || undefined,
-                    },
-                  });
-                  router.push("/auth/login");
-                } catch {
-                  /* server errors stay in the form */
-                }
-              }}
-            />
-          )}
-          {screen === "forgotPassword" && (
-            <EntityForm
-              schema={emailSchema}
-              fields={[
-                {
-                  name: "email",
-                  label: "Email tài khoản",
-                  kind: "email",
-                  required: true,
+    <AuthFrame
+      title={titles[screen]}
+      description={descriptions[screen]}
+      wide={screen === "register"}
+    >
+      {screen === "login" && (
+        <EntityForm
+          schema={loginSchema}
+          fields={fields}
+          initial={{ username: "", password: "" }}
+          pending={login.isPending}
+          submitLabel="Đăng nhập"
+          onSubmit={async (values) => {
+            await login.mutateAsync(values).catch(() => {});
+          }}
+        />
+      )}
+      {screen === "register" && (
+        <EntityForm
+          schema={registerSchema}
+          fields={registerFields}
+          initial={{
+            username: "",
+            password: "",
+            confirmPassword: "",
+            email: "",
+            name: "",
+            school: "",
+            class: "",
+            phone: "",
+            address: "",
+            previousEnglishScore: 0,
+            parentName: "",
+            parentPhone: "",
+            parentEmail: "",
+          }}
+          pending={registration.isPending}
+          submitLabel="Đăng ký"
+          onSubmit={async (values) => {
+            try {
+              const {
+                username,
+                password,
+                email: accountEmail,
+                ...student
+              } = values;
+              await registration.mutateAsync({
+                account: { username, password, email: accountEmail },
+                student: {
+                  name: student.name,
+                  school: student.school,
+                  class: student.class,
+                  address: student.address,
+                  previousEnglishScore: student.previousEnglishScore,
+                  parentName: student.parentName,
+                  parentPhone: student.parentPhone,
+                  phone: student.phone || undefined,
+                  parentEmail: student.parentEmail || undefined,
                 },
-              ]}
-              initial={{ email }}
-              onSubmit={async (values) => {
-                try {
-                  await forgot.mutateAsync(values);
-                  sessionStorage.setItem("reset-email", values.email);
-                  router.push("/auth/otp");
-                } catch {}
-              }}
-              submitLabel="Gửi mã OTP"
-            />
-          )}
-          {screen === "otp" && (
-            <EntityForm
-              schema={otpSchema}
-              fields={[
-                {
-                  name: "email",
-                  label: "Email",
-                  kind: "email",
-                  required: true,
-                },
-                { name: "otp", label: "Mã OTP", required: true },
-              ]}
-              initial={{ email, otp: "" }}
-              onSubmit={async (values) => {
-                try {
-                  await otp.mutateAsync(values);
-                  router.push("/auth/resetPassword");
-                } catch {}
-              }}
-              submitLabel="Xác nhận"
-            />
-          )}
-          {screen === "resetPassword" && (
-            <EntityForm
-              schema={resetSchema}
-              fields={[
-                {
-                  name: "newPassword",
-                  label: "Mật khẩu mới",
-                  kind: "password",
-                  required: true,
-                },
-                {
-                  name: "passwordConfirm",
-                  label: "Nhập lại mật khẩu",
-                  kind: "password",
-                  required: true,
-                },
-              ]}
-              initial={{ newPassword: "", passwordConfirm: "" }}
-              onSubmit={async (values) => {
-                try {
-                  await reset.mutateAsync(values);
-                  sessionStorage.removeItem("reset-email");
-                  router.push("/auth/login");
-                } catch {}
-              }}
-              submitLabel="Lưu mật khẩu"
-            />
-          )}
-          <div className="mt-6 flex flex-wrap gap-4 text-sm text-primary">
-            <Link href="/auth/login">Đăng nhập</Link>
-            <Link href="/auth/register">Đăng ký</Link>
-            <Link href="/auth/forgotPassword">Quên mật khẩu?</Link>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+              });
+              router.push("/auth/login");
+            } catch {
+              /* server errors stay in the form */
+            }
+          }}
+        />
+      )}
+      {screen === "forgotPassword" && (
+        <EntityForm
+          schema={emailSchema}
+          fields={[
+            {
+              name: "email",
+              label: "Email tài khoản",
+              kind: "email",
+              required: true,
+            },
+          ]}
+          initial={{ email }}
+          pending={forgot.isPending}
+          onSubmit={async (values) => {
+            try {
+              await forgot.mutateAsync(values);
+              sessionStorage.setItem("reset-email", values.email);
+              router.push("/auth/otp");
+            } catch {}
+          }}
+          submitLabel="Gửi mã OTP"
+        />
+      )}
+      {screen === "otp" && (
+        <EntityForm
+          schema={otpSchema}
+          fields={[
+            {
+              name: "email",
+              label: "Email",
+              kind: "email",
+              required: true,
+            },
+            { name: "otp", label: "Mã OTP", required: true },
+          ]}
+          initial={{ email, otp: "" }}
+          pending={otp.isPending}
+          onSubmit={async (values) => {
+            try {
+              await otp.mutateAsync(values);
+              router.push("/auth/resetPassword");
+            } catch {}
+          }}
+          submitLabel="Xác nhận"
+        />
+      )}
+      {screen === "resetPassword" && (
+        <EntityForm
+          schema={resetSchema}
+          fields={[
+            {
+              name: "newPassword",
+              label: "Mật khẩu mới",
+              kind: "password",
+              required: true,
+            },
+            {
+              name: "passwordConfirm",
+              label: "Nhập lại mật khẩu",
+              kind: "password",
+              required: true,
+            },
+          ]}
+          initial={{ newPassword: "", passwordConfirm: "" }}
+          pending={reset.isPending}
+          onSubmit={async (values) => {
+            try {
+              await reset.mutateAsync(values);
+              sessionStorage.removeItem("reset-email");
+              router.push("/auth/login");
+            } catch {}
+          }}
+          submitLabel="Lưu mật khẩu"
+        />
+      )}
+      <div className={styles.links}>
+        {screen !== "login" && <Link href="/auth/login">Đăng nhập</Link>}
+        {screen !== "register" && (
+          <Link href="/auth/register">Đăng ký học</Link>
+        )}
+        {screen !== "forgotPassword" && (
+          <Link href="/auth/forgotPassword">Quên mật khẩu?</Link>
+        )}
+      </div>
+    </AuthFrame>
   );
 }
 function LogoutAction() {

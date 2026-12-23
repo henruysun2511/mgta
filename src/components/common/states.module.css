@@ -1,0 +1,93 @@
+.state {
+  display: flex;
+  min-height: 160px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 16px;
+  text-align: center;
+}
+.frame {
+  min-height: 280px;
+  border: 2px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-mint);
+}
+.error.frame {
+  box-shadow: var(--shadow-pink);
+}
+.title {
+  max-width: 48ch;
+  color: var(--muted-foreground);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.art {
+  width: min(150px, 75%);
+  height: auto;
+}
+.badge {
+  padding: 3px 14px;
+  border: 2px solid var(--border);
+  background: var(--yellow);
+  box-shadow: 3px 3px 0 var(--pink);
+  font-weight: 800;
+  transform: rotate(-3deg);
+}
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--grid);
+  border-top-color: var(--pink-strong);
+  border-right-color: var(--mint);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 26px;
+  margin-top: 40px;
+}
+.skeletonCard {
+  display: grid;
+  gap: 14px;
+  border: 2px solid var(--border);
+  background: var(--card);
+  padding: 20px;
+}
+.skeletonCard span {
+  display: block;
+  height: 14px;
+  background: var(--grid);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+.skeletonCard span:first-child {
+  height: 110px;
+}
+.skeletonCard span:last-child {
+  width: 70%;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .skeletonCard span {
+    animation: none;
+  }
+}

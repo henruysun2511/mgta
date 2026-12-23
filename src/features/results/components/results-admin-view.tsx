@@ -24,6 +24,7 @@ export function ResultsAdminView() {
   const definition: ResourceDefinition<Result, Record<string, never>> = {
     key: "results",
     title: "Điểm số",
+    description: "Theo dõi điểm số và kết quả luyện tập của học sinh.",
     schema: z.object({}),
     fields: [],
     initial: () => ({}),
@@ -89,7 +90,7 @@ export function ResultsAdminView() {
           if (!open) setSelected(null);
         }}
       >
-        <DialogContent className="max-h-[90dvh] overflow-auto sm:max-w-4xl">
+        <DialogContent className="admin-dialog max-h-[90dvh] overflow-auto sm:max-w-4xl">
           <DialogHeader>
             <DialogTitle>Chi tiết kết quả</DialogTitle>
             <DialogDescription>Điểm và đáp án từ máy chủ.</DialogDescription>

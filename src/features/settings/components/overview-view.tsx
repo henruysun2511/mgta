@@ -13,6 +13,7 @@ import {
 } from "@/components/common/states";
 import { errorMessage } from "@/lib/api-error";
 import { adminNavigation } from "@/config/navigation";
+import { AdminPageHeader } from "@/components/common/admin-page-header";
 export function OverviewView() {
   const query = useGetSetting();
   const save = useOperation((values: z.infer<typeof settingSchema>) =>
@@ -20,13 +21,16 @@ export function OverviewView() {
   );
   return (
     <section className="space-y-8">
-      <h1 className="text-2xl font-bold">Tổng quan</h1>
+      <AdminPageHeader
+        title="Tổng quan"
+        description="Theo dõi nhanh và truy cập các khu vực quản trị MGTA."
+      />
       <div className="grid gap-3 sm:grid-cols-3">
         {adminNavigation.slice(1).map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className="rounded-xl border bg-card p-5 font-semibold hover:bg-secondary"
+            className="border-2 bg-card p-5 font-semibold shadow-paper-mint hover:bg-secondary"
           >
             {item.label} →
           </Link>
@@ -41,7 +45,7 @@ export function OverviewView() {
           retry={() => void query.refetch()}
         />
       ) : query.data ? (
-        <div className="max-w-2xl rounded-xl border bg-card p-6">
+        <div className="max-w-2xl border-2 bg-card p-6 shadow-paper-pink">
           <EntityForm
             key={query.dataUpdatedAt}
             schema={settingSchema}

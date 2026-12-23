@@ -87,7 +87,7 @@ export function NotificationMenu() {
             </article>
           ))
         ) : (
-          <EmptyState message="Chưa có thông báo" />
+          <EmptyState message="Chưa có thông báo" variant="bell" />
         )}
         {query.data &&
           query.data.items.length < query.data.pagination.count && (

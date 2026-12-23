@@ -22,7 +22,13 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import service from "../services/student.service";
-export function StudentsView({ classId }: { classId: string }) {
+export function StudentsView({
+  classId,
+  headingLevel,
+}: {
+  classId: string;
+  headingLevel?: "h1" | "h2";
+}) {
   const [selected, setSelected] = useState<Student | null>(null);
   const classes = useLookup("classes");
   const move = useOperation(
@@ -35,6 +41,7 @@ export function StudentsView({ classId }: { classId: string }) {
   > = {
     key: `students-${classId}`,
     title: "Học sinh trong lớp",
+    description: "Quản lý hồ sơ và thông tin học sinh trong lớp.",
     schema: adminStudentSchema,
     fields: [
       { name: "name", label: "Họ tên", required: true },
@@ -83,6 +90,7 @@ export function StudentsView({ classId }: { classId: string }) {
     <>
       <ResourceView
         definition={definition}
+        headingLevel={headingLevel}
         actions={[{ label: "Chuyển lớp", run: setSelected }]}
       />
       <Dialog

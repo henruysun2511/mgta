@@ -1,0 +1,254 @@
+.admin-workspace [data-slot="button"][data-variant="default"] {
+  border: 2px solid var(--border);
+  background: var(--yellow);
+  color: var(--foreground);
+  box-shadow: var(--shadow-button);
+  font-weight: 700;
+}
+.admin-workspace [data-slot="button"][data-variant="outline"] {
+  border: 2px solid var(--border);
+  background: var(--card);
+  box-shadow: 3px 3px 0 var(--mint);
+  font-weight: 700;
+}
+.admin-workspace input,
+.admin-workspace select,
+.admin-workspace textarea {
+  border-width: 2px;
+  border-color: var(--border);
+  background-color: var(--card);
+}
+.admin-workspace [data-slot="tabs-list"] {
+  border: 2px solid var(--border);
+  background: var(--card);
+}
+.admin-workspace [data-slot="tabs-trigger"][data-state="active"] {
+  background: var(--yellow);
+  color: var(--foreground);
+}
+.admin-workspace h1 {
+  font-weight: 800;
+}
+.admin-dialog {
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-pink);
+}
+.admin-dialog input,
+.admin-dialog select,
+.admin-dialog textarea {
+  border-width: 2px;
+  border-color: var(--border);
+}
+.admin-dialog [data-slot="button"][data-variant="default"] {
+  border: 2px solid var(--border);
+  background: var(--yellow);
+  color: var(--foreground);
+  box-shadow: var(--shadow-button);
+  font-weight: 700;
+}
+
+/* The admin uses the same paper, form and dialog treatment throughout. */
+.admin-page-heading {
+  margin-bottom: 0;
+}
+.admin-page-eyebrow {
+  margin-bottom: 6px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.admin-workspace main h1 {
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(30px, 3vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  background: linear-gradient(
+    transparent 62%,
+    var(--yellow) 62% 92%,
+    transparent 92%
+  );
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.admin-workspace main h1 svg {
+  flex-shrink: 0;
+}
+.admin-page-description {
+  margin-top: 8px;
+  max-width: 55ch;
+  line-height: 1.7;
+}
+.admin-filters {
+  align-items: end;
+  gap: 10px;
+  padding: 0;
+}
+.admin-filters label > span {
+  font-size: 13px;
+  font-weight: 700;
+}
+.admin-workspace input:not([type="checkbox"]):not([type="radio"]),
+.admin-workspace select,
+.admin-workspace textarea,
+body:has(.admin-workspace)
+  [data-slot="dialog-content"]
+  input:not([type="checkbox"]):not([type="radio"]),
+body:has(.admin-workspace) [data-slot="dialog-content"] select,
+body:has(.admin-workspace) [data-slot="dialog-content"] textarea {
+  min-width: 0;
+  min-height: 40px;
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 3px 3px 0 var(--yellow);
+}
+.admin-workspace input:focus-visible,
+.admin-workspace select:focus-visible,
+.admin-workspace textarea:focus-visible,
+body:has(.admin-workspace)
+  [data-slot="dialog-content"]
+  :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+.admin-workspace [data-slot="tabs-list"] {
+  min-height: 44px;
+  height: auto;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--pink);
+}
+.admin-workspace [data-slot="tabs-trigger"] {
+  min-height: 32px;
+  padding: 6px 14px;
+  font-weight: 700;
+}
+.admin-workspace [data-slot="tabs-trigger"][data-state="active"] {
+  border: 2px solid var(--border);
+  box-shadow: 2px 2px 0 var(--pink);
+}
+.role-sidebar {
+  padding: 20px;
+}
+.role-sidebar > div:first-child h2 {
+  font-size: 18px;
+}
+.role-card {
+  border-color: var(--border);
+  border-radius: 4px;
+}
+.role-card-selected {
+  background: rgb(246 201 100 / 27%);
+  box-shadow: 4px 4px 0 var(--pink);
+}
+.role-card button[aria-pressed] > span:first-child {
+  font-size: 15px;
+}
+.role-card button[aria-pressed] > span:nth-child(2) {
+  margin-top: 5px;
+  line-height: 1.5;
+}
+.role-summary {
+  padding: 20px;
+}
+.role-summary h2 {
+  font-size: 22px;
+}
+
+body:has(.admin-workspace) [data-slot="dialog-overlay"] {
+  background: rgb(45 37 64 / 55%);
+}
+body:has(.admin-workspace) [data-slot="dialog-content"] {
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  gap: 16px;
+  border: 2px solid var(--border);
+  border-radius: 0;
+  background: var(--card);
+  padding: 22px;
+  box-shadow: 8px 8px 0 var(--pink);
+}
+body:has(.admin-workspace) [data-slot="dialog-header"] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin: -22px -22px 0;
+  border-bottom: 2px solid var(--border);
+  background: var(--yellow);
+  padding: 17px 52px 17px 22px;
+  text-align: left;
+}
+body:has(.admin-workspace) [data-slot="dialog-title"] {
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+body:has(.admin-workspace) [data-slot="dialog-description"] {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--foreground);
+}
+body:has(.admin-workspace) [data-slot="dialog-close"] {
+  top: 20px;
+  right: 20px;
+  color: var(--foreground);
+  opacity: 1;
+}
+body:has(.admin-workspace) [data-slot="dialog-content"] label {
+  font-size: 14px;
+  font-weight: 700;
+}
+body:has(.admin-workspace)
+  [data-slot="dialog-content"]
+  form
+  > button[type="submit"] {
+  display: flex;
+  margin-left: auto;
+}
+body:has(.admin-workspace) [data-slot="dialog-content"] textarea {
+  min-height: 100px;
+  padding: 10px 11px;
+  resize: vertical;
+}
+body:has(.admin-workspace) [data-slot="dialog-content"] select {
+  padding-inline: 11px;
+}
+.admin-workspace [data-slot="button"]:not(:disabled):hover,
+body:has(.admin-workspace)
+  [data-slot="dialog-content"]
+  [data-slot="button"]:not(:disabled):hover {
+  filter: brightness(0.96);
+}
+body:has(.admin-workspace)
+  :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"])
+  [data-slot="button"][data-variant="default"] {
+  border: 2px solid var(--border);
+  background: var(--yellow);
+  color: var(--foreground);
+  box-shadow: var(--shadow-button);
+  font-weight: 700;
+}
+body:has(.admin-workspace)
+  :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"])
+  [data-slot="button"][data-variant="outline"] {
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 3px 3px 0 var(--mint);
+  font-weight: 700;
+}
+body:has(.admin-workspace)
+  [data-slot="dialog-content"]
+  input[aria-invalid="true"],
+body:has(.admin-workspace)
+  [data-slot="dialog-content"]
+  textarea[aria-invalid="true"] {
+  border-color: var(--destructive);
+}

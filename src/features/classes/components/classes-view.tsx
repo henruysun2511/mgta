@@ -14,6 +14,7 @@ import service from "../services/class.service";
 const definition: ResourceDefinition<Class, z.infer<typeof classSchema>> = {
   key: "classes",
   title: "Lớp học",
+  description: "Quản lý danh sách lớp và các nội dung học tập liên quan.",
   schema: classSchema,
   fields: [{ name: "className", label: "Tên lớp", required: true }],
   columns: [{ key: "name", title: "Lớp học", render: (row) => row.className }],
@@ -40,10 +41,18 @@ export function ClassesView() {
               <TabsTrigger value="assignments">Bài tập được giao</TabsTrigger>
             </TabsList>
             <TabsContent value="students">
-              <StudentsView key={selected._id} classId={selected._id} />
+              <StudentsView
+                key={selected._id}
+                classId={selected._id}
+                headingLevel="h2"
+              />
             </TabsContent>
             <TabsContent value="assignments">
-              <AssignmentsView key={selected._id} classId={selected._id} />
+              <AssignmentsView
+                key={selected._id}
+                classId={selected._id}
+                headingLevel="h2"
+              />
             </TabsContent>
           </Tabs>
         </section>

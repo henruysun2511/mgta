@@ -1,0 +1,82 @@
+.overlay {
+  background: rgb(45 37 64 / 55%);
+}
+
+.content {
+  display: block;
+  width: calc(100% - 40px);
+  max-width: 460px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  border: 2px solid var(--border);
+  border-radius: 0;
+  background: var(--card);
+  padding: 30px;
+  color: var(--foreground);
+  box-shadow: 8px 8px 0 var(--pink);
+}
+
+.header {
+  display: block;
+  text-align: left;
+}
+
+.title {
+  margin: 4px 0 10px;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.footer .cancel,
+.footer .confirm {
+  min-height: 42px;
+  flex: 1 1 120px;
+  border: 2px solid var(--border);
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.footer .cancel {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 3px 3px 0 var(--yellow);
+}
+
+.footer .confirm {
+  background: var(--destructive);
+  color: white;
+  box-shadow: 3px 3px 0 var(--border);
+}
+
+.footer .cancel:hover {
+  background: var(--muted);
+}
+.footer .confirm:hover {
+  background: #a92339;
+}
+
+@media (max-width: 420px) {
+  .content {
+    padding: 24px;
+  }
+  .title {
+    font-size: 24px;
+  }
+}

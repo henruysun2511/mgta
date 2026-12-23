@@ -124,21 +124,37 @@ test("exercise page groups questions without knowing the answers", async ({
   await page.goto(`/exerciseDetail/${id}`);
   await expect(page.getByText("Trắc nghiệm: 1 · Điền đáp án: 1")).toBeVisible();
 });
-test("mobile navigation fits the viewport and opens", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test("home fits the viewport and the mobile menu scrolls below the header", async ({
+  page,
+}) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    ),
-  ).toBeLessThanOrEqual(2);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [1024, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  }
   await page.getByRole("button", { name: "Mở menu", exact: true }).click();
+  const menu = page.getByRole("dialog");
   await expect(
-    page
-      .getByRole("dialog")
-      .getByRole("link", { name: "Chương trình học", exact: true }),
+    menu.getByRole("link", { name: "Chương trình học", exact: true }),
   ).toBeVisible();
+  await menu.getByRole("link", { name: "Học phí", exact: true }).click();
+  await expect(menu).toBeHidden();
+  await expect(page).toHaveURL(/#hocphi$/);
+  await expect
+    .poll(() =>
+      page.locator("#hocphi h2").evaluate((heading) => {
+        const header = document.querySelector("header")!;
+        return (
+          heading.getBoundingClientRect().top -
+          header.getBoundingClientRect().bottom
+        );
+      }),
+    )
+    .toBeGreaterThanOrEqual(0);
 });
 
 test("profile upload accepts the backend string URL and saves a string image field", async ({

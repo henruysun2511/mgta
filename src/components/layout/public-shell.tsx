@@ -1,4 +1,5 @@
-"use client";
+﻿"use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -6,122 +7,180 @@ import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
+  SheetClose,
   SheetContent,
-  SheetTrigger,
+  SheetDescription,
   SheetHeader,
   SheetTitle,
+  SheetTrigger,
 } from "@/components/ui/sheet";
 import { publicNavigation } from "@/config/navigation";
 import { isAdminRole } from "@/config/roles";
+import { mgtaContact } from "@/config/site-contact";
 import { useAuthStore } from "@/features/auth/store/useAuthStore";
 import { useLogout } from "@/features/auth/queries/use-auth-query";
 import { NotificationMenu } from "@/features/notifications/components/notification-menu";
 import { useGetSetting } from "@/features/settings/queries/use-setting-query";
 import { SiteFooter } from "./site-footer";
+import { BrandText } from "./brand-text";
+import styles from "./public-shell.module.css";
+
+const homeNavigation = [
+  { href: "#chuongtrinh", label: "Chương trình học" },
+  { href: "#hocphi", label: "Học phí" },
+  { href: "#giaovien", label: "Giáo viên" },
+  { href: "#feedback", label: "Feedback" },
+  { href: "#blog", label: "Blog" },
+  { href: "#hoidap", label: "Hỏi đáp" },
+];
+
 export function PublicShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const session = useAuthStore();
+  const home = pathname === "/";
+  const { hydrated, accessToken, user } = useAuthStore();
+  const loggedIn = hydrated && Boolean(accessToken);
+  const admin = isAdminRole(user?.roleId);
+  const accountHref = admin ? "/admin/overview" : "/profile";
   const logout = useLogout();
   const { data: setting } = useGetSetting();
-  const links = publicNavigation.map((item) => (
-    <Link
-      key={item.href}
-      href={item.href}
-      aria-current={pathname === item.href ? "page" : undefined}
-      className={`rounded-md px-3 py-2 text-sm font-medium hover:bg-secondary ${pathname === item.href ? "bg-secondary" : ""}`}
-    >
-      {item.label}
-    </Link>
-  ));
+  const navigation = home ? homeNavigation : publicNavigation;
+  const trialHref = home ? "#dangky" : "/#dangky";
+
   return (
     <>
-      <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
-          <Link href="/" aria-label="MGTA · Trang chủ">
-            <img
-              src={setting?.logo || "/assets/images/logoNoBackground.png"}
-              alt="MGTA"
-              className="h-12 w-24 object-contain"
-            />
-          </Link>
-          <nav
-            aria-label="Điều hướng chính"
-            className="hidden items-center lg:flex"
+      {home && (
+        <div className={styles.promo}>
+          Tuyển sinh lớp 6, 7, 8, 9. Học thử 1:1 miễn phí.{" "}
+          <Link href={trialHref}>Đặt lịch học thử</Link>
+        </div>
+      )}
+      <header className={styles.header}>
+        <div className={styles.headerInner}>
+          <Link
+            className={styles.brand}
+            href={home ? "#top" : "/"}
+            aria-label="MGTA · Trang chủ"
           >
-            {links}
-          </nav>
-          <div className="flex items-center gap-2">
-            {session.hydrated && session.accessToken ? (
-              <>
-                <NotificationMenu />
-                <Button variant="outline" asChild>
-                  <Link
-                    href={
-                      isAdminRole(session.user?.roleId)
-                        ? "/admin/overview"
-                        : "/profile"
-                    }
-                  >
-                    {isAdminRole(session.user?.roleId)
-                      ? "Quản trị"
-                      : session.user?.username || "Hồ sơ"}
-                  </Link>
-                </Button>
-                <Button
-                  variant="ghost"
-                  className="hidden sm:inline-flex"
-                  disabled={logout.isPending}
-                  onClick={() => logout.mutate()}
-                >
-                  Đăng xuất
-                </Button>
-              </>
+            {setting?.logo ? (
+              <img className={styles.brandImage} src={setting.logo} alt="" />
             ) : (
-              <>
-                <Button variant="ghost" asChild>
-                  <Link href="/auth/login">Đăng nhập</Link>
-                </Button>
-                <Button asChild className="hidden sm:inline-flex">
-                  <Link href="/auth/register">Đăng ký</Link>
-                </Button>
-              </>
+              <span className={styles.brandMark} aria-hidden="true" />
             )}
+            <BrandText />
+          </Link>
+          <nav aria-label="Điều hướng chính" className={styles.desktopNav}>
+            {navigation.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={pathname === href ? "page" : undefined}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className={styles.actions} data-authenticated={loggedIn}>
+            {!home && !loggedIn && (
+              <Link href="/auth/login" className={styles.login}>
+                Đăng nhập
+              </Link>
+            )}
+            <Link href={trialHref} className={styles.trialButton}>
+              Học thử miễn phí
+            </Link>
+            {loggedIn && <NotificationMenu />}
             <Sheet>
               <SheetTrigger asChild>
                 <Button
                   variant="outline"
                   size="icon"
-                  className="lg:hidden"
+                  className={styles.menuButton}
                   aria-label="Mở menu"
                 >
-                  <Menu />
+                  <Menu aria-hidden="true" />
                 </Button>
               </SheetTrigger>
-              <SheetContent>
+              <SheetContent className={styles.drawer}>
                 <SheetHeader>
                   <SheetTitle>MGTA</SheetTitle>
+                  <SheetDescription className="sr-only">
+                    Điều hướng và tài khoản MGTA
+                  </SheetDescription>
                 </SheetHeader>
-                <nav className="flex flex-col p-5">
-                  {links}
-                  <Link href="/profile" className="px-3 py-2">
-                    Hồ sơ
-                  </Link>
-                  <Link href="/auth/register" className="px-3 py-2">
-                    Đăng ký
-                  </Link>
-                  {session.accessToken && (
-                    <Button variant="outline" onClick={() => logout.mutate()}>
-                      Đăng xuất
-                    </Button>
-                  )}
+                <nav
+                  aria-label="Điều hướng trong menu"
+                  className={styles.drawerNav}
+                >
+                  {navigation.map(({ href, label }) => (
+                    <SheetClose asChild key={href}>
+                      <Link
+                        href={href}
+                        aria-current={pathname === href ? "page" : undefined}
+                      >
+                        {label}
+                      </Link>
+                    </SheetClose>
+                  ))}
+                  {home &&
+                    [
+                      {
+                        href: "/curriculum",
+                        label: "Xem chương trình chi tiết",
+                      },
+                      { href: "/blog", label: "Tất cả bài viết" },
+                      { href: "/feedback", label: "Đánh giá từ học viên" },
+                      { href: "/aboutUs", label: "Về chúng tôi" },
+                    ].map(({ href, label }) => (
+                      <SheetClose asChild key={href}>
+                        <Link href={href}>{label}</Link>
+                      </SheetClose>
+                    ))}
                 </nav>
+                <div className={styles.accountActions}>
+                  <SheetClose asChild>
+                    <Link href={trialHref}>Học thử miễn phí</Link>
+                  </SheetClose>
+                  {loggedIn ? (
+                    <>
+                      <SheetClose asChild>
+                        <Link href={accountHref}>
+                          {admin ? "Quản trị" : "Hồ sơ"}
+                          {!admin && user?.username
+                            ? ` · ${user.username}`
+                            : ""}
+                        </Link>
+                      </SheetClose>
+                      <SheetClose asChild>
+                        <button
+                          type="button"
+                          disabled={logout.isPending}
+                          onClick={() => logout.mutate()}
+                        >
+                          Đăng xuất
+                        </button>
+                      </SheetClose>
+                    </>
+                  ) : (
+                    <>
+                      <SheetClose asChild>
+                        <Link href="/auth/login">Đăng nhập</Link>
+                      </SheetClose>
+                      <SheetClose asChild>
+                        <Link href="/auth/register">Đăng ký</Link>
+                      </SheetClose>
+                    </>
+                  )}
+                </div>
               </SheetContent>
             </Sheet>
           </div>
         </div>
       </header>
       <main>{children}</main>
-      <SiteFooter />
+      <SiteFooter
+        phone={setting?.phone || mgtaContact.phone}
+        email={setting?.email || mgtaContact.email}
+      />
     </>
   );
 }

@@ -22,8 +22,110 @@ const auth = async (page: Page, admin = false) => {
     { admin },
   );
 };
+test("confirmation dialog supports cancel, escape, and confirm", async ({
+  page,
+}) => {
+  await auth(page, true);
+  await page.goto("/admin/skillMana");
+  const deleteButton = page
+    .getByRole("button", { name: "Xóa", exact: true })
+    .first();
+  await deleteButton.click();
+  const dialog = page.getByRole("alertdialog");
+  await expect(
+    dialog.getByRole("heading", { name: "Xác nhận xóa?" }),
+  ).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Hủy" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await deleteButton.click();
+  await dialog.getByRole("button", { name: "Hủy" }).click();
+  await expect(dialog).toBeHidden();
+  await deleteButton.click();
+  const request = page.waitForRequest(
+    (item) =>
+      item.method() === "DELETE" && item.url().includes("/admin/skill/"),
+  );
+  await dialog.getByRole("button", { name: "Xác nhận" }).click();
+  await request;
+  await expect(dialog).toBeHidden();
+});
+test("role permissions keep unavailable IDs when saved", async ({ page }) => {
+  await auth(page, true);
+  const missingId = "507f1f77bcf86cd799439099";
+  const permissionId = "507f1f77bcf86cd799439015";
+  const roleId = "68ada708a19888b3462e7a6f";
+  await page.route("**/admin/role/roles", async (route) => {
+    const response = await route.fetch();
+    const body = await response.json();
+    body.data[0].permissions = [permissionId, missingId];
+    await route.fulfill({ response, json: body });
+  });
+  await page.goto("/admin/permissionMana");
+  await expect(page.getByText(/1 quyền đã gán không còn/)).toBeVisible();
+  await page.getByLabel("Chọn tất cả quyền student").click();
+  const request = page.waitForRequest(
+    (item) =>
+      item.method() === "PATCH" && item.url().endsWith(`/admin/role/${roleId}`),
+  );
+  await page.getByRole("button", { name: "Lưu phân quyền" }).click();
+  expect((await request).postDataJSON()).toMatchObject({
+    name: "Quản trị",
+    permissions: [missingId],
+    isActive: "true",
+  });
+});
+test("role edits ask before switching to the permissions tab", async ({
+  page,
+}) => {
+  await auth(page, true);
+  await page.goto("/admin/permissionMana");
+  await page.getByLabel("Chọn tất cả quyền student").click();
+  page.once("dialog", (dialog) => void dialog.dismiss());
+  await page.getByRole("tab", { name: "Quyền truy cập" }).click();
+  await expect(
+    page.getByRole("button", { name: "Lưu phân quyền" }),
+  ).toBeEnabled();
+  page.once("dialog", (dialog) => void dialog.accept());
+  await page.getByRole("tab", { name: "Quyền truy cập" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Quyền truy cập", exact: true }),
+  ).toBeVisible();
+});
+test("selects support keyboard input and submit their values", async ({
+  page,
+}) => {
+  await page.goto("/blog");
+  const sort = page.getByRole("combobox", { name: "Sắp xếp" });
+  await expect(sort).toHaveAttribute("data-state", "closed");
+  await sort.focus();
+  await page.keyboard.press("ArrowDown");
+  await page.getByRole("option", { name: "Tên A–Z" }).click();
+  await page.getByRole("button", { name: "Tìm kiếm" }).click();
+  await expect(page).toHaveURL(/sort=title/);
+
+  await auth(page, true);
+  await page.goto("/admin/permissionMana");
+  await page.getByRole("tab", { name: "Quyền truy cập" }).click();
+  await page.getByRole("button", { name: "Thêm mới" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Tên quyền").fill("Thêm bài tập");
+  await dialog.getByLabel("Module").fill("exercise");
+  await dialog.getByLabel("Đường dẫn API").fill("/exercise");
+  await dialog.getByLabel("Phương thức").click();
+  await page.getByRole("option", { name: "POST", exact: true }).click();
+  const request = page.waitForRequest(
+    (item) =>
+      item.method() === "POST" && item.url().endsWith("/admin/permission"),
+  );
+  await dialog.getByRole("button", { name: "Lưu thông tin" }).click();
+  expect((await request).postDataJSON()).toMatchObject({
+    method: "POST",
+    module: "exercise",
+  });
+});
 for (const [route, heading] of [
-  ["/", "Tuyển sinh lớp Tiếng anh mất gốc"],
+  ["/", "Tiếng Anh cấp 2 mất gốc"],
   ["/aboutUs", "Giỏi tiếng Anh"],
   ["/feedback", "FEEDBACK"],
   ["/blog", "Blog học tập"],
@@ -60,7 +162,7 @@ for (const [route, heading] of [
   ["exerciseMana", "Bài tập"],
   ["skillMana", "Kỹ năng"],
   ["scoreMana", "Điểm số"],
-  ["permissionMana", "Vai trò"],
+  ["permissionMana", "Vai trò và phân quyền"],
   ["blogMana", "Bài viết"],
   ["recycleBin", "Thùng rác"],
   [`exerciseDetailMana/${id}`, "Unit 1 Reading"],

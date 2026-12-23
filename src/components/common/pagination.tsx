@@ -1,6 +1,8 @@
 "use client";
 import { Button } from "@/components/ui/button";
+import { SelectDropdown } from "@/components/ui/select";
 import type { Pagination } from "@/types/domain";
+import { useId } from "react";
 export function Pager({
   pagination,
   page,
@@ -13,25 +15,26 @@ export function Pager({
   onChange: (page: number, limit: number) => void;
 }) {
   const pages = pagination?.totalPage ?? 1;
+  const pageSizeId = useId();
   return (
     <div className="my-5 flex flex-wrap items-center justify-between gap-3">
       <span className="text-sm text-muted-foreground">
         {pagination?.count ?? 0} kết quả · Trang {page}/{Math.max(1, pages)}
       </span>
       <div className="flex items-center gap-2">
-        <label className="sr-only" htmlFor="page-size">
+        <label className="sr-only" htmlFor={pageSizeId}>
           Số dòng mỗi trang
         </label>
-        <select
-          id="page-size"
-          className="rounded-md border p-2"
-          value={limit}
-          onChange={(event) => onChange(1, Number(event.target.value))}
-        >
-          {[5, 10, 20, 50].map((size) => (
-            <option key={size}>{size}</option>
-          ))}
-        </select>
+        <SelectDropdown
+          id={pageSizeId}
+          className="!w-20"
+          value={String(limit)}
+          onValueChange={(size) => onChange(1, Number(size))}
+          options={[5, 10, 20, 50].map((size) => ({
+            value: String(size),
+            label: String(size),
+          }))}
+        />
         <Button
           variant="outline"
           disabled={page <= 1}

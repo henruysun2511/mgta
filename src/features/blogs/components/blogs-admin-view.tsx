@@ -11,6 +11,7 @@ import service from "../services/blog.service";
 const definition: ResourceDefinition<Blog, z.infer<typeof blogSchema>> = {
   key: "blogs",
   title: "Bài viết",
+  description: "Tạo, cập nhật và quản lý các bài viết của MGTA.",
   schema: blogSchema,
   fields: [
     { name: "title", label: "Tiêu đề", required: true },
