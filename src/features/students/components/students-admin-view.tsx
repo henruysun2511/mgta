@@ -40,6 +40,7 @@ export function StudentsView({
     z.infer<typeof adminStudentSchema>
   > = {
     key: `students-${classId}`,
+    api: "admin/student/profile",
     title: "Học sinh trong lớp",
     description: "Quản lý hồ sơ và thông tin học sinh trong lớp.",
     schema: adminStudentSchema,
@@ -91,7 +92,13 @@ export function StudentsView({
       <ResourceView
         definition={definition}
         headingLevel={headingLevel}
-        actions={[{ label: "Chuyển lớp", run: setSelected }]}
+        actions={[
+          {
+            label: "Chuyển lớp",
+            needs: ["PATCH admin/student/:id"],
+            run: setSelected,
+          },
+        ]}
       />
       <Dialog
         open={Boolean(selected)}

@@ -7,6 +7,7 @@ import {
   ResourceView,
   type ResourceDefinition,
 } from "@/features/shared/components/resource-view";
+import { usePermissions } from "@/features/auth/queries/use-permissions";
 import { useLookup } from "@/features/shared/queries/use-lookups";
 import { EntityForm } from "@/components/common/entity-form";
 import { useOperation } from "@/features/shared/queries/use-resource-query";
@@ -20,13 +21,16 @@ import { AdminPageHeader } from "@/components/common/admin-page-header";
 import { errorMessage } from "@/lib/api-error";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import service from "../services/exercise.service";
+const DETAIL = "GET admin/exercise/:id";
 export function useExerciseDefinition(): ResourceDefinition<
   Exercise,
   z.infer<typeof exerciseSchema>
 > {
   const skills = useLookup("skills");
+  const { can } = usePermissions();
   return {
     key: "exercises",
+    api: "admin/exercise",
     title: "Bài tập",
     description: "Tạo và quản lý bài tập, câu hỏi, đáp án và kỹ năng.",
     schema: exerciseSchema,
@@ -64,14 +68,17 @@ export function useExerciseDefinition(): ResourceDefinition<
       {
         key: "title",
         title: "Tên bài",
-        render: (row) => (
-          <Link
-            className="font-medium text-primary underline"
-            href={`/admin/exerciseDetailMana/${row._id}`}
-          >
-            {row.title}
-          </Link>
-        ),
+        render: (row) =>
+          can(DETAIL) ? (
+            <Link
+              className="font-medium text-primary underline"
+              href={`/admin/exerciseDetailMana/${row._id}`}
+            >
+              {row.title}
+            </Link>
+          ) : (
+            row.title
+          ),
       },
       { key: "unit", title: "Unit", render: (row) => row.unit },
       {
@@ -127,6 +134,7 @@ export function ExercisesAdminView() {
       actions={[
         {
           label: "Đáp án và ảnh đề",
+          needs: [DETAIL],
           href: (row) => `/admin/exerciseDetailMana/${row._id}`,
         },
       ]}
@@ -134,6 +142,7 @@ export function ExercisesAdminView() {
   );
 }
 export function ExerciseAdminDetail({ id }: { id: string }) {
+  const canEdit = usePermissions().can("PATCH admin/exercise/:id");
   const definition = useExerciseDefinition();
   const query = useExerciseAdminDetail(id);
   const save = useOperation((values: z.infer<typeof exerciseSchema>) =>
@@ -158,25 +167,29 @@ export function ExerciseAdminDetail({ id }: { id: string }) {
         description="Cập nhật thông tin, câu hỏi, hình ảnh và đáp án của bài tập."
         eyebrow="QUẢN TRỊ · BÀI TẬP"
       />
-      <Tabs defaultValue="edit">
+      <Tabs defaultValue={canEdit ? "edit" : "key"}>
         <TabsList>
-          <TabsTrigger value="edit">Thông tin, câu hỏi và ảnh</TabsTrigger>
+          {canEdit && (
+            <TabsTrigger value="edit">Thông tin, câu hỏi và ảnh</TabsTrigger>
+          )}
           <TabsTrigger value="key">Xem đáp án</TabsTrigger>
         </TabsList>
-        <TabsContent value="edit">
-          <div className="max-w-3xl rounded-xl border bg-card p-6">
-            <EntityForm<z.infer<typeof exerciseSchema>>
-              key={`${id}-${query.dataUpdatedAt}`}
-              schema={exerciseSchema}
-              fields={definition.fields}
-              initial={definition.initial(query.data)}
-              pending={save.isPending}
-              onSubmit={async (values) => {
-                await save.mutateAsync(values).catch(() => {});
-              }}
-            />
-          </div>
-        </TabsContent>
+        {canEdit && (
+          <TabsContent value="edit">
+            <div className="max-w-3xl rounded-xl border bg-card p-6">
+              <EntityForm<z.infer<typeof exerciseSchema>>
+                key={`${id}-${query.dataUpdatedAt}`}
+                schema={exerciseSchema}
+                fields={definition.fields}
+                initial={definition.initial(query.data)}
+                pending={save.isPending}
+                onSubmit={async (values) => {
+                  await save.mutateAsync(values).catch(() => {});
+                }}
+              />
+            </div>
+          </TabsContent>
+        )}
         <TabsContent value="key">
           <ol className="grid gap-3 sm:grid-cols-3">
             {query.data.questions.map((question) => (

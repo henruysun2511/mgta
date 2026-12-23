@@ -23,14 +23,19 @@ import {
 } from "@/components/ui/dialog";
 import { useConfirm } from "@/components/common/confirm-dialog";
 import { errorMessage } from "@/lib/api-error";
+import { usePermissions } from "@/features/auth/queries/use-permissions";
 import { useOperation, useResourceQuery } from "../queries/use-resource-query";
 export interface RowAction<T> {
   label: string;
   href?: (row: T) => string;
   run?: (row: T) => void | Promise<void>;
+  /** Phải có đủ các quyền này mới hiện nút */
+  needs?: string[];
 }
 export interface ResourceDefinition<T extends Entity, V extends FieldValues> {
   key: string;
+  /** Đường dẫn API, để biết ai được thêm (POST api), sửa (PATCH api/:id), xóa (DELETE api/:id) */
+  api: string;
   title: string;
   description?: string;
   schema: z.ZodType<V, V>;
@@ -44,6 +49,8 @@ export interface ResourceDefinition<T extends Entity, V extends FieldValues> {
   detail?: (row: T) => Promise<T>;
   filters?: Field[];
   fixedParams?: ListParams;
+  /** Dòng chỉ được xem, không thao tác được */
+  locked?: (row: T) => boolean;
 }
 export function ResourceView<T extends Entity, V extends FieldValues>({
   definition: resource,
@@ -67,6 +74,12 @@ export function ResourceView<T extends Entity, V extends FieldValues>({
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [activeAction, setActiveAction] = useState<string | null>(null);
   const confirm = useConfirm();
+  const { can } = usePermissions();
+  const canUpdate = resource.update && can(`PATCH ${resource.api}/:id`);
+  const canRemove = resource.remove && can(`DELETE ${resource.api}/:id`);
+  const allowedActions = actions.filter(
+    (action) => action.needs?.every((need) => can(need)) ?? true,
+  );
   const query = useResourceQuery(
     resource.key,
     { ...filters, ...resource.fixedParams, page, limit },
@@ -84,17 +97,18 @@ export function ResourceView<T extends Entity, V extends FieldValues>({
     async (id: string) => resource.remove?.(id),
     "Đã xóa bản ghi",
   );
-  const createButton = resource.create ? (
-    <Button
-      onClick={() => {
-        setEditing(null);
-        setOpen(true);
-      }}
-    >
-      <Plus className="size-4" />
-      Thêm mới
-    </Button>
-  ) : null;
+  const createButton =
+    resource.create && can(`POST ${resource.api}`) ? (
+      <Button
+        onClick={() => {
+          setEditing(null);
+          setOpen(true);
+        }}
+      >
+        <Plus className="size-4" />
+        Thêm mới
+      </Button>
+    ) : null;
   async function edit(row: T) {
     setActiveAction(`edit:${row._id}`);
     setLoadingDetail(true);
@@ -108,14 +122,15 @@ export function ResourceView<T extends Entity, V extends FieldValues>({
       setActiveAction(null);
     }
   }
-  const columns: Column<T>[] = [
-    ...resource.columns,
-    {
-      key: "actions",
-      title: "Thao tác",
-      render: (row) => (
+  const actionColumn: Column<T> = {
+    key: "actions",
+    title: "Thao tác",
+    render: (row) =>
+      resource.locked?.(row) ? (
+        "—"
+      ) : (
         <div className="flex flex-wrap items-center gap-2">
-          {resource.update && (
+          {canUpdate && (
             <Button
               aria-label="Chỉnh sửa"
               variant="outline"
@@ -128,7 +143,7 @@ export function ResourceView<T extends Entity, V extends FieldValues>({
               Sửa
             </Button>
           )}
-          {actions.map((action) =>
+          {allowedActions.map((action) =>
             action.href ? (
               <Button key={action.label} variant="outline" size="sm" asChild>
                 <Link href={action.href(row)}>{action.label}</Link>
@@ -153,7 +168,7 @@ export function ResourceView<T extends Entity, V extends FieldValues>({
               </Button>
             ),
           )}
-          {resource.remove && (
+          {canRemove && (
             <Button
               aria-label="Xóa"
               variant="outline"
@@ -183,8 +198,11 @@ export function ResourceView<T extends Entity, V extends FieldValues>({
           )}
         </div>
       ),
-    },
-  ];
+  };
+  const columns =
+    canUpdate || canRemove || allowedActions.length
+      ? [...resource.columns, actionColumn]
+      : resource.columns;
   return (
     <section className="space-y-5">
       {hideTitle ? (
@@ -208,7 +226,10 @@ export function ResourceView<T extends Entity, V extends FieldValues>({
           aria-label={`Bộ lọc ${resource.title}`}
         >
           {resource.filters.map((field) => (
-            <div key={field.name} className="min-w-[155px] flex-1 space-y-1 text-xs">
+            <div
+              key={field.name}
+              className="min-w-[155px] flex-1 space-y-1 text-xs"
+            >
               <label
                 htmlFor={`${filterId}-${field.name}`}
                 className="block font-bold text-muted-foreground"

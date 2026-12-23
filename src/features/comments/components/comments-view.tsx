@@ -5,7 +5,7 @@ import { idOf, refLabel, type Comment } from "@/types/domain";
 import { useComments, useReplies } from "../queries/use-comment-query";
 import service from "../services/comment.service";
 import { useAuthStore } from "@/features/auth/store/useAuthStore";
-import { isAdminRole } from "@/config/roles";
+import { usePermissions } from "@/features/auth/queries/use-permissions";
 import { useOperation } from "@/features/shared/queries/use-resource-query";
 import { EntityForm } from "@/components/common/entity-form";
 import { useConfirm } from "@/components/common/confirm-dialog";
@@ -24,6 +24,11 @@ export function CommentsView({ exerciseId }: { exerciseId: string }) {
   const replies = useReplies(exerciseId);
   const user = useAuthStore((state) => state.user);
   const confirm = useConfirm();
+  const { can } = usePermissions();
+  const canEditAny = can("PATCH admin/comment/:id");
+  const canDeleteAny = can("DELETE admin/comment/:id");
+  const isOwn = (comment: Comment) =>
+    idOf(comment.accountId) === user?.accountId;
   const [selection, setSelection] = useState<{
     kind: "edit" | "reply";
     row: Comment;
@@ -42,7 +47,7 @@ export function CommentsView({ exerciseId }: { exerciseId: string }) {
       service.updateComment(
         id,
         { exerciseId, accountId: user!.accountId, content },
-        isAdminRole(user?.roleId),
+        canEditAny,
       ),
   );
   const reply = useOperation(
@@ -56,14 +61,14 @@ export function CommentsView({ exerciseId }: { exerciseId: string }) {
     "Đã gửi phản hồi",
   );
   const remove = useOperation(
-    (id: string) => service.deleteComment(id, isAdminRole(user?.roleId)),
+    (id: string) => service.deleteComment(id, canDeleteAny),
     "Đã xóa bình luận",
   );
   const [formKey, setFormKey] = useState(0);
   return (
     <section className="space-y-5">
       <h2 className="text-2xl font-bold">Bình luận</h2>
-      {user && (
+      {can("POST comment") && (
         <EntityForm
           key={formKey}
           schema={schema}
@@ -102,29 +107,29 @@ export function CommentsView({ exerciseId }: { exerciseId: string }) {
             <p className="font-semibold">{refLabel(comment.accountId)}</p>
             <p className="whitespace-pre-wrap">{comment.content}</p>
             <div className="flex gap-3">
-              {(isAdminRole(user?.roleId) ||
-                idOf(comment.accountId) === user?.accountId) && (
-                <>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setSelection({ kind: "edit", row: comment })}
-                  >
-                    Sửa
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={async () => {
-                      if (await confirm("Xóa bình luận?"))
-                        await remove.mutateAsync(comment._id).catch(() => {});
-                    }}
-                  >
-                    Xóa
-                  </Button>
-                </>
+              {(canEditAny || (isOwn(comment) && can("PATCH comment/:id"))) && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setSelection({ kind: "edit", row: comment })}
+                >
+                  Sửa
+                </Button>
               )}
-              {isAdminRole(user?.roleId) && (
+              {(canDeleteAny ||
+                (isOwn(comment) && can("DELETE comment/:id"))) && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={async () => {
+                    if (await confirm("Xóa bình luận?"))
+                      await remove.mutateAsync(comment._id).catch(() => {});
+                  }}
+                >
+                  Xóa
+                </Button>
+              )}
+              {can("POST admin/reply-comment") && (
                 <Button
                   variant="outline"
                   size="sm"

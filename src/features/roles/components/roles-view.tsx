@@ -22,7 +22,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useConfirm } from "@/components/common/confirm-dialog";
-import { ADMIN_ROLE_ID } from "@/config/roles";
+import { ADMIN_ROLE_ID, STUDENT_ROLE_ID } from "@/config/roles";
 import { errorMessage } from "@/lib/api-error";
 import { loadEveryPage } from "@/lib/pagination";
 import { idOf, type Role } from "@/types/domain";
@@ -141,9 +141,18 @@ export function RolesView({
     };
   }, [dirty]);
 
+  const forStudents = selected?._id === STUDENT_ROLE_ID;
+  const savedKey = saved.join();
   const permissions = useMemo(
-    () => permissionsQuery.data ?? [],
-    [permissionsQuery.data],
+    () =>
+      // Backend không cho cấp quyền quản trị cho học sinh. Quyền lỡ cấp từ trước vẫn hiện để bỏ tick
+      (permissionsQuery.data ?? []).filter(
+        (permission) =>
+          !forStudents ||
+          !permission.apiPath.includes("/admin/") ||
+          savedKey.includes(permission._id),
+      ),
+    [permissionsQuery.data, forStudents, savedKey],
   );
   const groups = useMemo(() => {
     const result = new Map<string, typeof permissions>();

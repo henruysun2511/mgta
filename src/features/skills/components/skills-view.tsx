@@ -10,6 +10,7 @@ import { arrayPage } from "@/lib/pagination";
 import service from "../services/skill.service";
 const definition: ResourceDefinition<Skill, z.infer<typeof skillSchema>> = {
   key: "skills",
+  api: "admin/skill",
   title: "Kỹ năng",
   description: "Quản lý các kỹ năng được sử dụng trong bài tập.",
   schema: skillSchema,

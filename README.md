@@ -28,7 +28,6 @@ npm start
 | ----------------------------- | ----------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_API_URL`         | Base URL backend, gồm `/api/v1/`                                                          |
 | `NEXT_PUBLIC_SOCKET_URL`      | Origin của server Socket.IO hiện hữu                                                      |
-| `NEXT_PUBLIC_ROLE_ID`         | Role được hiển thị khu vực quản trị như cấu hình cũ; quyền thật vẫn do backend quyết định |
 | `NEXT_PUBLIC_SITE_URL`        | URL frontend dùng cho metadata và sitemap                                                 |
 | `NEXT_PUBLIC_TINYMCE_API_KEY` | Public key TinyMCE đang dùng; giữ các plugin hiện hữu                                     |
 

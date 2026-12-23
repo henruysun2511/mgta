@@ -17,6 +17,7 @@ export function SchedulesView() {
     z.infer<typeof scheduleSchema>
   > = {
     key: "schedules",
+    api: "admin/class-schedule",
     title: "Lịch học",
     description: "Theo dõi và sắp xếp lịch học của các lớp.",
     schema: scheduleSchema,

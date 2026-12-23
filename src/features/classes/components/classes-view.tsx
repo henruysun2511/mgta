@@ -7,12 +7,14 @@ import {
   ResourceView,
   type ResourceDefinition,
 } from "@/features/shared/components/resource-view";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PermissionTabs } from "@/features/shared/components/permission-tabs";
+import { usePermissions } from "@/features/auth/queries/use-permissions";
 import { StudentsView } from "@/features/students/components/students-admin-view";
 import { AssignmentsView } from "@/features/exercise-assignments/components/assignments-view";
 import service from "../services/class.service";
 const definition: ResourceDefinition<Class, z.infer<typeof classSchema>> = {
   key: "classes",
+  api: "admin/class",
   title: "Lớp học",
   description: "Quản lý danh sách lớp và các nội dung học tập liên quan.",
   schema: classSchema,
@@ -25,36 +27,53 @@ const definition: ResourceDefinition<Class, z.infer<typeof classSchema>> = {
   remove: service.deleteClass,
   filters: [{ name: "className", label: "Tên lớp" }],
 };
+const [STUDENTS, ASSIGNMENTS] = [
+  "GET admin/student/students",
+  "GET admin/exercise-class/:id",
+];
 export function ClassesView() {
+  const { can } = usePermissions();
   const [selected, setSelected] = useState<Class | null>(null);
   return (
     <ResourceView
       definition={definition}
-      actions={[{ label: "Học sinh và bài tập", run: setSelected }]}
+      actions={
+        can(STUDENTS, ASSIGNMENTS)
+          ? [{ label: "Học sinh và bài tập", run: setSelected }]
+          : []
+      }
     >
       {selected && (
         <section className="space-y-4 rounded-xl border bg-card p-5">
           <h2 className="text-xl font-bold">{selected.className}</h2>
-          <Tabs defaultValue="students">
-            <TabsList>
-              <TabsTrigger value="students">Học sinh</TabsTrigger>
-              <TabsTrigger value="assignments">Bài tập được giao</TabsTrigger>
-            </TabsList>
-            <TabsContent value="students">
-              <StudentsView
-                key={selected._id}
-                classId={selected._id}
-                headingLevel="h2"
-              />
-            </TabsContent>
-            <TabsContent value="assignments">
-              <AssignmentsView
-                key={selected._id}
-                classId={selected._id}
-                headingLevel="h2"
-              />
-            </TabsContent>
-          </Tabs>
+          <PermissionTabs
+            tabs={[
+              {
+                value: "students",
+                label: "Học sinh",
+                needs: STUDENTS,
+                content: (
+                  <StudentsView
+                    key={selected._id}
+                    classId={selected._id}
+                    headingLevel="h2"
+                  />
+                ),
+              },
+              {
+                value: "assignments",
+                label: "Bài tập được giao",
+                needs: ASSIGNMENTS,
+                content: (
+                  <AssignmentsView
+                    key={selected._id}
+                    classId={selected._id}
+                    headingLevel="h2"
+                  />
+                ),
+              },
+            ]}
+          />
         </section>
       )}
     </ResourceView>

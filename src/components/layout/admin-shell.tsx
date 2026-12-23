@@ -28,6 +28,8 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 import { adminNavigation } from "@/config/navigation";
+import { ErrorState } from "@/components/common/states";
+import { usePermissions } from "@/features/auth/queries/use-permissions";
 import { useLogout } from "@/features/auth/queries/use-auth-query";
 import { AuthGuard } from "@/features/auth/components/auth-guard";
 import { NotificationMenu } from "@/features/notifications/components/notification-menu";
@@ -66,6 +68,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
     window.dispatchEvent(new Event(sidebarEvent));
   }
   const pathname = usePathname();
+  const { can } = usePermissions();
+  const page = adminNavigation.find((item) => item.href === pathname);
   const logout = useLogout();
   const icons = [
     LayoutDashboard,
@@ -82,6 +86,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const navigation = (mobile = false) => (
     <nav aria-label="Quản trị" className="flex flex-col gap-1">
       {adminNavigation.map((item, index) => {
+        if (!can(...item.permissions)) return null;
         const Icon = icons[index];
         const link = (
           <Link
@@ -177,7 +182,13 @@ export function AdminShell({ children }: { children: ReactNode }) {
               </Button>
             </div>
           </header>
-          <main className="mx-auto max-w-[1510px] p-4 md:p-8">{children}</main>
+          <main className="mx-auto max-w-[1510px] p-4 md:p-8">
+            {can(...(page?.permissions ?? [])) ? (
+              children
+            ) : (
+              <ErrorState message="Bạn không có quyền xem trang này" />
+            )}
+          </main>
         </div>
       </div>
     </AuthGuard>

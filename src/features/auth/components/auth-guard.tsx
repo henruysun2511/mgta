@@ -3,7 +3,8 @@ import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuthStore } from "../store/useAuthStore";
-import { isAdminRole } from "@/config/roles";
+import { errorMessage } from "@/lib/api-error";
+import { usePermissions } from "../queries/use-permissions";
 import { LoadingState, ErrorState } from "@/components/common/states";
 export function AuthGuard({
   children,
@@ -12,7 +13,8 @@ export function AuthGuard({
   children: ReactNode;
   admin?: boolean;
 }) {
-  const { accessToken, user, hydrated } = useAuthStore();
+  const { accessToken, hydrated } = useAuthStore();
+  const { canEnterAdmin, query } = usePermissions();
   const router = useRouter();
   const pathname = usePathname();
   useEffect(() => {
@@ -21,7 +23,17 @@ export function AuthGuard({
   }, [accessToken, hydrated, pathname, router]);
   if (!hydrated || !accessToken)
     return <LoadingState label="Đang kiểm tra phiên đăng nhập…" />;
-  if (admin && !isAdminRole(user?.roleId))
+  if (admin && query?.isPending)
+    return <LoadingState label="Đang kiểm tra quyền…" />;
+  // Chỉ báo lỗi ở lần tải đầu: tải lại bị lỗi thì giữ trang, tránh mất dữ liệu đang nhập
+  if (admin && query?.isLoadingError)
+    return (
+      <ErrorState
+        message={errorMessage(query.error)}
+        retry={() => void query.refetch()}
+      />
+    );
+  if (admin && !canEnterAdmin)
     return (
       <>
         <ErrorState message="Bạn không có quyền truy cập trang quản trị" />

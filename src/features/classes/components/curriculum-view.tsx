@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAuthStore } from "@/features/auth/store/useAuthStore";
-import { isAdminRole } from "@/config/roles";
+import { isManagerRole } from "@/config/roles";
 import { useStudentClass } from "@/features/students/queries/use-student-query";
 import { useMyResults } from "@/features/results/queries/use-result-query";
 import {
@@ -33,7 +33,7 @@ export function CurriculumView() {
   const myClass = useStudentClass();
   const results = useMyResults({ page: 1, limit: 10 });
   const [selected, setSelected] = useState<Class | null>(null);
-  const classId = isAdminRole(session.user?.roleId)
+  const classId = isManagerRole(session.user?.roleId)
     ? (selected?._id ?? "")
     : idOf(myClass.data?.classId);
   return (
@@ -71,9 +71,11 @@ export function CurriculumView() {
       ) : (
         <>
           <h2 className="text-2xl font-bold">
-            {isAdminRole(session.user?.roleId) ? "Chọn lớp học" : "Lớp của bạn"}
+            {isManagerRole(session.user?.roleId)
+              ? "Chọn lớp học"
+              : "Lớp của bạn"}
           </h2>
-          {isAdminRole(session.user?.roleId) ? (
+          {isManagerRole(session.user?.roleId) ? (
             publicClasses.isPending ? (
               <LoadingState />
             ) : publicClasses.error ? (

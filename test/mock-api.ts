@@ -107,8 +107,19 @@ const setting = {
   hotline: "0399978686",
   fb: "MGTA",
 };
-const token = (admin = false) =>
-  `e30.${Buffer.from(JSON.stringify({ accountId, roleId: admin ? roleId : "68a29c2aedfc0eb3a39c37ac" })).toString("base64url")}.signature`;
+const roleIds: Record<string, string> = {
+  admin: roleId,
+  student: "68a29c2aedfc0eb3a39c37ac",
+  teacher: "507f1f77bcf86cd799439022",
+};
+const token = (name = "student") =>
+  `e30.${Buffer.from(JSON.stringify({ accountId, roleId: roleIds[name] ?? roleIds.student })).toString("base64url")}.signature`;
+const teacherPermissions = [
+  "GET /api/v1/admin/account/accounts",
+  "PATCH /api/v1/admin/account/change-password/:accountId",
+  "GET /api/v1/admin/class/classes",
+  "PATCH /api/v1/admin/class/:id",
+];
 type Row = Record<string, unknown>;
 const collections: Record<string, Row[]> = {
   account: [account],
@@ -189,21 +200,28 @@ const server = createServer(async (req, res) => {
   if (path === "auth/login") {
     res.setHeader(
       "Set-Cookie",
-      `mockRole=${body.username === "admin" ? "admin" : "student"}; Path=/; HttpOnly; SameSite=Lax`,
+      `mockRole=${body.username}; Path=/; HttpOnly; SameSite=Lax`,
     );
     send({
-      accessToken: token(body.username === "admin"),
+      accessToken: token(String(body.username)),
       username: body.username,
     });
     return;
   }
   if (path === "auth/me") {
-    send({ username: "student" });
+    const claims = req.headers.authorization?.split(".")[1] ?? "";
+    const teacher = Buffer.from(claims, "base64url")
+      .toString()
+      .includes(roleIds.teacher);
+    send({
+      username: teacher ? "teacher" : "student",
+      ...(teacher && { permissions: teacherPermissions }),
+    });
     return;
   }
   if (path === "auth/refresh-token") {
     send({
-      accessToken: `${token(req.headers.cookie?.includes("mockRole=admin"))}${Date.now()}`,
+      accessToken: `${token(req.headers.cookie?.match(/mockRole=(\w+)/)?.[1])}${Date.now()}`,
     });
     return;
   }

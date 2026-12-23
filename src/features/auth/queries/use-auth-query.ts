@@ -6,7 +6,7 @@ import { useAuthStore } from "../store/useAuthStore";
 import { getSessionUser } from "@/lib/session";
 import { getQueryClient } from "@/lib/query-client";
 import { errorMessage } from "@/lib/api-error";
-import { isAdminRole } from "@/config/roles";
+import { isManagerRole } from "@/config/roles";
 import auth from "../services/auth.service";
 export function useLogin() {
   const router = useRouter();
@@ -30,7 +30,7 @@ export function useLogin() {
           : undefined;
       router.replace(
         safe ||
-          (isAdminRole(getSessionUser(accessToken).roleId)
+          (isManagerRole(getSessionUser(accessToken).roleId)
             ? "/admin/overview"
             : "/"),
       );

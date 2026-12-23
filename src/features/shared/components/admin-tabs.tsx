@@ -4,6 +4,7 @@ import { RolesView } from "@/features/roles/components/roles-view";
 import { PermissionsView } from "@/features/permissions/components/permissions-view";
 import { SessionsView } from "@/features/class-sessions/components/sessions-view";
 import { SchedulesView } from "@/features/class-schedules/components/schedules-view";
+import { PermissionTabs } from "./permission-tabs";
 import { useState } from "react";
 import { AdminPageHeader } from "@/components/common/admin-page-header";
 export function PermissionsTabs() {
@@ -50,17 +51,21 @@ export function PermissionsTabs() {
 }
 export function ScheduleTabs() {
   return (
-    <Tabs defaultValue="schedules">
-      <TabsList>
-        <TabsTrigger value="schedules">Lịch học</TabsTrigger>
-        <TabsTrigger value="sessions">Ca học</TabsTrigger>
-      </TabsList>
-      <TabsContent value="schedules">
-        <SchedulesView />
-      </TabsContent>
-      <TabsContent value="sessions">
-        <SessionsView />
-      </TabsContent>
-    </Tabs>
+    <PermissionTabs
+      tabs={[
+        {
+          value: "schedules",
+          label: "Lịch học",
+          needs: "GET admin/class-schedule/class-schedules",
+          content: <SchedulesView />,
+        },
+        {
+          value: "sessions",
+          label: "Ca học",
+          needs: "GET admin/class-session/class-sessions",
+          content: <SessionsView />,
+        },
+      ]}
+    />
   );
 }

@@ -4,6 +4,7 @@ import { Bell } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useAuthStore } from "@/features/auth/store/useAuthStore";
+import { usePermissions } from "@/features/auth/queries/use-permissions";
 import { getSocket, SOCKET_EVENTS } from "@/lib/socket-client";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +23,7 @@ export function NotificationMenu() {
   const user = useAuthStore((state) => state.user);
   const token = useAuthStore((state) => state.accessToken);
   const client = useQueryClient();
+  const allowed = usePermissions().can("GET notification/notifications");
   const [unread, setUnread] = useState(0);
   const [limit, setLimit] = useState(10);
   const query = useQuery({
@@ -29,7 +31,7 @@ export function NotificationMenu() {
     queryFn: async () =>
       (await service.getNotifications({ page: 1, limit })).data.data
         .notifications,
-    enabled: Boolean(token),
+    enabled: Boolean(token) && allowed,
   });
   useEffect(() => {
     if (!token) return;
@@ -44,7 +46,7 @@ export function NotificationMenu() {
       SOCKET_EVENTS.forEach((event) => socket.off(event, receive));
     };
   }, [token, client]);
-  if (!token) return null;
+  if (!token || !allowed) return null;
   return (
     <Popover
       onOpenChange={(open) => {
